@@ -1,0 +1,1235 @@
+{
+  "namespace": "Twilio.SendGrid",
+  "module": "Twilio SendGrid",
+  "also": [
+    "Tests/Fixtures/tsg_alerts_v3.json",
+    "Tests/Fixtures/tsg_api_keys_v3.json",
+    "Tests/Fixtures/tsg_domain_authentication_v3.json",
+    "Tests/Fixtures/tsg_email_activity_v3.json",
+    "Tests/Fixtures/tsg_email_validation_v3.json",
+    "Tests/Fixtures/tsg_enforced_tls_v3.json",
+    "Tests/Fixtures/tsg_integrations_v3.json",
+    "Tests/Fixtures/tsg_ip_access_management_v3.json",
+    "Tests/Fixtures/tsg_ip_address_management_v3.json",
+    "Tests/Fixtures/tsg_ip_provisioning_v3.json",
+    "Tests/Fixtures/tsg_ip_warmup_v3.json",
+    "Tests/Fixtures/tsg_ips_v3.json",
+    "Tests/Fixtures/tsg_link_branding_v3.json",
+    "Tests/Fixtures/tsg_lmc_campaigns_v3.json",
+    "Tests/Fixtures/tsg_lmc_contactdb_v3.json",
+    "Tests/Fixtures/tsg_lmc_senders_v3.json",
+    "Tests/Fixtures/tsg_logs_v3.json",
+    "Tests/Fixtures/tsg_mail_settings_v3.json",
+    "Tests/Fixtures/tsg_mc_contacts_v3.json",
+    "Tests/Fixtures/tsg_mc_custom_fields_v3.json",
+    "Tests/Fixtures/tsg_mc_designs_v3.json",
+    "Tests/Fixtures/tsg_mc_lists_v3.json",
+    "Tests/Fixtures/tsg_mc_segments_2.0_v3.json",
+    "Tests/Fixtures/tsg_mc_segments_v3.json",
+    "Tests/Fixtures/tsg_mc_senders_v3.json",
+    "Tests/Fixtures/tsg_mc_singlesends_v3.json",
+    "Tests/Fixtures/tsg_mc_stats_v3.json",
+    "Tests/Fixtures/tsg_mc_test_v3.json",
+    "Tests/Fixtures/tsg_partner_v3.json",
+    "Tests/Fixtures/tsg_recipients_data_erasure_v3.json",
+    "Tests/Fixtures/tsg_reverse_dns_v3.json",
+    "Tests/Fixtures/tsg_scheduled_sends_v3.json",
+    "Tests/Fixtures/tsg_scopes_v3.json",
+    "Tests/Fixtures/tsg_seq_v3.json",
+    "Tests/Fixtures/tsg_sso_v3.json",
+    "Tests/Fixtures/tsg_stats_v3.json",
+    "Tests/Fixtures/tsg_subusers_v3.json",
+    "Tests/Fixtures/tsg_suppressions_v3.json",
+    "Tests/Fixtures/tsg_teammates_v3.json",
+    "Tests/Fixtures/tsg_templates_v3.json",
+    "Tests/Fixtures/tsg_tracking_settings_v3.json",
+    "Tests/Fixtures/tsg_user_v3.json",
+    "Tests/Fixtures/tsg_verified_senders_v3.json",
+    "Tests/Fixtures/tsg_webhooks_v3.json"
+  ],
+  "renames": {
+    "Tests/Fixtures/tsg_alerts_v3.json": {
+      "ErrorResponse": "AlertsErrorResponse",
+      "Type": "AlertsType",
+      "Type1": "AlertsType1"
+    },
+    "Tests/Fixtures/tsg_api_keys_v3.json": {
+      "ErrorResponse": "ApiKeysErrorResponse"
+    },
+    "Tests/Fixtures/tsg_email_validation_v3.json": {
+      "ErrorResponse": "EmailValidationErrorResponse",
+      "Status": "EmailValidationStatus",
+      "Status1": "EmailValidationStatus1"
+    },
+    "Tests/Fixtures/tsg_enforced_tls_v3.json": {
+      "ErrorResponse": "EnforcedTlsErrorResponse"
+    },
+    "Tests/Fixtures/tsg_ip_access_management_v3.json": {
+      "ErrorResponse": "IpAccessManagementErrorResponse"
+    },
+    "Tests/Fixtures/tsg_ip_address_management_v3.json": {
+      "Items": "IpAddressManagementItems"
+    },
+    "Tests/Fixtures/tsg_ip_provisioning_v3.json": {
+      "Region1": "IpProvisioningRegion1"
+    },
+    "Tests/Fixtures/tsg_ips_v3.json": {
+      "ErrorResponse": "IpsErrorResponse"
+    },
+    "Tests/Fixtures/tsg_link_branding_v3.json": {
+      "Type": "LinkBrandingType",
+      "Type1": "LinkBrandingType1"
+    },
+    "Tests/Fixtures/tsg_lmc_campaigns_v3.json": {
+      "ErrorResponse": "LmcCampaignsErrorResponse",
+      "Status": "LmcCampaignsStatus"
+    },
+    "Tests/Fixtures/tsg_lmc_contactdb_v3.json": {
+      "ErrorResponse": "LmcContactdbErrorResponse",
+      "FileType": "LmcContactdbFileType",
+      "Type": "LmcContactdbType",
+      "Status": "LmcContactdbStatus"
+    },
+    "Tests/Fixtures/tsg_logs_v3.json": {
+      "BounceType": "LogsBounceType",
+      "ErrorResponse": "LogsErrorResponse"
+    },
+    "Tests/Fixtures/tsg_mc_contacts_v3.json": {
+      "ErrorResponse": "McContactsErrorResponse",
+      "FileType": "McContactsFileType",
+      "Status": "McContactsStatus"
+    },
+    "Tests/Fixtures/tsg_mc_custom_fields_v3.json": {
+      "Metadata": "McCustomFieldsMetadata"
+    },
+    "Tests/Fixtures/tsg_mc_designs_v3.json": {
+      "Metadata": "McDesignsMetadata"
+    },
+    "Tests/Fixtures/tsg_mc_lists_v3.json": {
+      "Error": "McListsError",
+      "Type": "McListsType"
+    },
+    "Tests/Fixtures/tsg_mc_segments_2.0_v3.json": {
+      "Metadata": "McSegments20Metadata",
+      "InUseResource": "McSegments20InUseResource",
+      "Type": "McSegments20Type"
+    },
+    "Tests/Fixtures/tsg_mc_segments_v3.json": {
+      "InUseResource": "McSegmentsInUseResource",
+      "SegmentDeleteConflict": "McSegmentsSegmentDeleteConflict",
+      "ErrorResponse": "McSegmentsErrorResponse",
+      "Type": "McSegmentsType"
+    },
+    "Tests/Fixtures/tsg_mc_senders_v3.json": {
+      "ErrorResponse": "McSendersErrorResponse"
+    },
+    "Tests/Fixtures/tsg_mc_singlesends_v3.json": {
+      "Metadata": "McSinglesendsMetadata",
+      "Status": "McSinglesendsStatus",
+      "Items": "McSinglesendsItems",
+      "Status1": "McSinglesendsStatus1",
+      "Status2": "McSinglesendsStatus2",
+      "Status3": "McSinglesendsStatus3",
+      "Type": "McSinglesendsType"
+    },
+    "Tests/Fixtures/tsg_mc_stats_v3.json": {
+      "ErrorResponse": "McStatsErrorResponse",
+      "Items": "McStatsItems",
+      "Items1": "McStatsItems1",
+      "Items2": "McStatsItems2"
+    },
+    "Tests/Fixtures/tsg_mc_test_v3.json": {
+      "ErrorResponse": "McTestErrorResponse"
+    },
+    "Tests/Fixtures/tsg_scheduled_sends_v3.json": {
+      "ErrorResponse": "ScheduledSendsErrorResponse",
+      "Status": "ScheduledSendsStatus",
+      "Status1": "ScheduledSendsStatus1",
+      "Status2": "ScheduledSendsStatus2"
+    },
+    "Tests/Fixtures/tsg_scopes_v3.json": {
+      "ErrorResponse": "ScopesErrorResponse"
+    },
+    "Tests/Fixtures/tsg_stats_v3.json": {
+      "AggregatedBy": "StatsAggregatedBy"
+    },
+    "Tests/Fixtures/tsg_subusers_v3.json": {
+      "ErrorResponse": "SubusersErrorResponse",
+      "Region": "SubusersRegion",
+      "Region1": "SubusersRegion1",
+      "AggregatedBy": "SubusersAggregatedBy",
+      "Region2": "SubusersRegion2",
+      "Region3": "SubusersRegion3",
+      "Type": "SubusersType",
+      "Type1": "SubusersType1"
+    },
+    "Tests/Fixtures/tsg_suppressions_v3.json": {
+      "ErrorResponse": "SuppressionsErrorResponse"
+    },
+    "Tests/Fixtures/tsg_templates_v3.json": {
+      "Metadata": "TemplatesMetadata"
+    },
+    "Tests/Fixtures/tsg_user_v3.json": {
+      "ErrorResponse": "UserErrorResponse",
+      "Type": "UserType3"
+    },
+    "Tests/Fixtures/tsg_verified_senders_v3.json": {
+      "ErrorResponse": "VerifiedSendersErrorResponse"
+    },
+    "Tests/Fixtures/tsg_webhooks_v3.json": {
+      "ErrorResponse": "WebhooksErrorResponse",
+      "AggregatedBy": "WebhooksAggregatedBy"
+    }
+  },
+  "corrections": {
+    "components": {
+      "schemas": {
+        "EmailLogsGetMessageByIdResponse": {
+          "properties": {
+            "category": {
+              "examples": null
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/v3/marketing/integrations": {
+        "delete": {
+          "parameters": [
+            {
+              "name": "ids",
+              "in": "query",
+              "description": "Comma-delimited Integration IDs for the Integrations to delete.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required": true,
+              "style": "form",
+              "explode": false
+            }
+          ]
+        }
+      },
+      "/v3/teammates/{teammate_name}/subuser_access": null,
+      "/v3/teammates/{username}/subuser_access": {
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "The username of the Teammate for whom you want to retrieve Subuser access information.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after_subuser_id",
+            "in": "query",
+            "description": "The Subuser ID from which the API request will begin retrieving Subusers. This query parameter can be used in successive API calls to retrieve additional Subusers.",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Limit the number of Subusers to be returned. The default `limit` is `100` per request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100
+            }
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "description": "A Subuser's username that will be used to filter the returned result.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "operationId": "ListSubuserByTemplate",
+          "summary": "Get Teammate Subuser Access",
+          "tags": [
+            "Teammates"
+          ],
+          "description": "**This operation allows you to retrieve the Subusers that can be accessed by a specified Teammate.**\n\nThis operation will return the Subusers available to a Teammate, including the scopes available. If the Teammate is an administrator, all Subusers will be returned.",
+          "responses": {
+            "200": {
+              "description": "200 Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "has_restricted_subuser_access": {
+                        "type": "boolean",
+                        "description": "When this property is set to `true`, the Teammate has permissions to operate only on behalf of a Subuser. This property value is `true` when the `subuser_access` property is not empty. The `subuser_access` property determines which Subusers the Teammate may act on behalf of."
+                      },
+                      "subuser_access": {
+                        "type": "array",
+                        "description": "Specifies which Subusers the Teammate may access and act on behalf of. If this property is populated, the `has_restricted_subuser_access` property will be `true`.",
+                        "items": {
+                          "type": "object",
+                          "description": "An array of Subusers to which the Teammate has access.",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "description": "The ID of a Subuser to which the Teammate has access. You can retrieve Subuser IDs from the [Subusers API](https://docs.sendgrid.com/api-reference/subusers-api/)."
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "The username of a Subuser to which the Teammate has access."
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "The email address of a Subuser to which the Teammate has access."
+                            },
+                            "disabled": {
+                              "type": "boolean",
+                              "description": "Indicates if the Subuser is active for the SendGrid account."
+                            },
+                            "permission_type": {
+                              "type": "string",
+                              "description": "The level of access the Teammate has to the specified Subuser. This property value may be either `admin` or `restricted`. When is property is set to `restricted`, the Teammate has only the permissions assigned in the `scopes` property.",
+                              "$ref": "#/components/schemas/PermissionType"
+                            },
+                            "scopes": {
+                              "type": "array",
+                              "description": "The permissions or scopes that the Teammate can access on behalf of the Subuser. See [**Teammate Permissions**](https://docs.sendgrid.com/ui/account-and-settings/teammate-permissions) for a complete list of available scopes.",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "_metadata": {
+                        "type": "object",
+                        "description": "This object contains response metadata. The presence of the `after_subuser_id` property in the metadata indicates that some items are still outstanding and have not been retrieved. You can use the `after_subuser_id` value to retrieve additional items with another request.",
+                        "properties": {
+                          "next_params": {
+                            "type": "object",
+                            "properties": {
+                              "limit": {
+                                "type": "integer",
+                                "description": "The limit specified in the `limit` query parameter to constrain the number of Subusers returned."
+                              },
+                              "after_subuser_id": {
+                                "type": "integer",
+                                "description": "The `after_subuser_id` property represents the last processed Subuser. If the `after_subuser_id` property is `null`, there are no more entries available."
+                              },
+                              "username": {
+                                "type": "string",
+                                "description": "The username of a Subuser passed in the `name` query parameter to filter results by username."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "has_restricted_subuser_access": true,
+                      "subuser_access": [
+                        {
+                          "id": 1234,
+                          "username": "examplesubuser",
+                          "email": "subuser@example.com",
+                          "disabled": true,
+                          "permission_type": "admin",
+                          "scopes": [
+                            "billing.read"
+                          ]
+                        }
+                      ],
+                      "_metadata": {
+                        "next_params": {
+                          "limit": 0,
+                          "after_subuser_id": 0,
+                          "username": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "400 Bad request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "description": "An object containing an array of errors objects.",
+                    "properties": {
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string",
+                              "description": "The message representing the error from the API."
+                            },
+                            "field": {
+                              "type": "string",
+                              "description": "The field associated with the error."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "errors": [
+                      {
+                        "message": "Bad request",
+                        "field": ""
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "401 Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "description": "An object containing an array of errors objects.",
+                    "properties": {
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string",
+                              "description": "The message representing the error from the API."
+                            },
+                            "field": {
+                              "type": "string",
+                              "description": "The field associated with the error."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "errors": [
+                      {
+                        "message": "Unauthorized",
+                        "field": ""
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "403 Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "description": "An object containing an array of errors objects.",
+                    "properties": {
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string",
+                              "description": "The message representing the error from the API."
+                            },
+                            "field": {
+                              "type": "string",
+                              "description": "The field associated with the error."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "errors": [
+                      {
+                        "message": "Forbidden",
+                        "field": ""
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "500",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "description": "An object containing an array of errors objects.",
+                    "properties": {
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "message": {
+                              "type": "string",
+                              "description": "The message representing the error from the API."
+                            },
+                            "field": {
+                              "type": "string",
+                              "description": "The field associated with the error."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "errors": [
+                      {
+                        "message": "Server error",
+                        "field": ""
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v3/whitelabel/domains/{domain_id}": null,
+      "/v3/whitelabel/domains/{id}": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "operationId": "GetAuthenticatedDomain",
+          "summary": "Retrieve an authenticated domain",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to retrieve a specific authenticated domain.**",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/OnBehalfOf"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthenticatedDomain"
+                  },
+                  "examples": {
+                    "response": {
+                      "value": {
+                        "id": 45373692,
+                        "user_id": 66036447,
+                        "subdomain": "sub",
+                        "domain": "example.com",
+                        "username": "jdoe",
+                        "ips": [
+                          "127.0.0.1"
+                        ],
+                        "custom_spf": false,
+                        "default": true,
+                        "legacy": false,
+                        "automatic_security": true,
+                        "valid": true,
+                        "dns": {
+                          "mail_cname": {
+                            "valid": true,
+                            "type": "cname",
+                            "host": "mail.example.com",
+                            "data": "u7.wl.sendgrid.net"
+                          },
+                          "dkim1": {
+                            "valid": true,
+                            "type": "cname",
+                            "host": "s1._domainkey.example.com",
+                            "data": "s1._domainkey.u7.wl.sendgrid.net"
+                          },
+                          "dkim2": {
+                            "valid": true,
+                            "type": "cname",
+                            "host": "s2._domainkey.example.com",
+                            "data": "s2._domainkey.u7.wl.sendgrid.net"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "operationId": "UpdateAuthenticatedDomain",
+          "summary": "Update an authenticated domain",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to update the settings for an authenticated domain.**",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/OnBehalfOf"
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "default": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Indicates whether this is the default authenticated domain."
+                    },
+                    "custom_spf": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Indicates whether to generate a custom SPF record for manual security."
+                    }
+                  },
+                  "example": {
+                    "default": false,
+                    "custom_spf": true
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/DomainAuthentication200"
+            }
+          }
+        },
+        "delete": {
+          "operationId": "DeleteAuthenticatedDomain",
+          "summary": "Delete an authenticated domain.",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to delete an authenticated domain.**",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/OnBehalfOf"
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": ""
+            }
+          }
+        }
+      },
+      "/v3/whitelabel/domains/{domain_id}/subuser": null,
+      "/v3/whitelabel/domains/{id}/subuser": {
+        "post": {
+          "operationId": "AssociateSubuserWithDomain",
+          "summary": "Associate an authenticated domain with a given user.",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to associate a specific authenticated domain with a subuser.**\nAuthenticated domains can be associated with (i.e. assigned to) subusers from a parent account. This functionality allows subusers to send mail using their parent's domain. To associate an authenticated domain with a subuser, the parent account must first authenticate and validate the domain. The parent may then associate the authenticated domain via the subuser management tools.\n\n\n[You can associate more than one domain with a subuser using the `v3/whitelabel/domains/{domain_id}/subuser:add` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple).",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "ID of the authenticated domain to associate with the subuser.",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string",
+                      "description": "Username to associate with the authenticated domain."
+                    }
+                  },
+                  "required": [
+                    "username"
+                  ],
+                  "example": {
+                    "username": "jdoe"
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthenticatedDomainSpf"
+                  },
+                  "examples": {
+                    "response": {
+                      "value": {
+                        "id": 1,
+                        "domain": "example.com",
+                        "subdomain": "mail",
+                        "username": "jdoe",
+                        "user_id": 7,
+                        "ips": [],
+                        "custom_spf": true,
+                        "default": false,
+                        "legacy": false,
+                        "automatic_security": false,
+                        "valid": false,
+                        "dns": {
+                          "mail_server": {
+                            "host": "mail.example.com",
+                            "type": "mx",
+                            "data": "sendgrid.net",
+                            "valid": false
+                          },
+                          "subdomain_spf": {
+                            "host": "mail.example.com",
+                            "type": "txt",
+                            "data": "v=spf1 ip4:192.168.1.1 ip4:192.168.0.1 -all",
+                            "valid": false
+                          },
+                          "domain_spf": {
+                            "host": "example.com",
+                            "type": "txt",
+                            "data": "v=spf1 include:mail.example.com -all",
+                            "valid": false
+                          },
+                          "dkim": {
+                            "host": "s1._domainkey.example.com",
+                            "type": "txt",
+                            "data": "k=rsa; t=s; p=publicKey",
+                            "valid": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "DisassociateSubuserFromDomain",
+          "summary": "Disassociate an authenticated domain from a given user for users with up to five associated domains.",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to disassociate a specific authenticated domain from a subuser, for users with up to five associated domains.**\n\n\nThis functionality allows subusers to send mail using their parent's domain. Authenticated domains can be associated with (i.e. assigned to) subusers kknt, and a subuser can have up to five associated authenticated domains. \n\nYou can dissociate an authenticated domain from any subuser that has one or more authenticated domains using this endpoint.",
+          "parameters": [
+            {
+              "name": "username",
+              "in": "query",
+              "description": "Username for the subuser to find associated authenticated domain.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "id",
+              "in": "path",
+              "description": "ID of the authenticated domain to be disassociated with the subuser.",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": ""
+            }
+          }
+        }
+      },
+      "/v3/whitelabel/domains/{domain_id}/subuser:add": null,
+      "/v3/whitelabel/domains/{id}/subuser:add": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the authenticated domain to associate with the subuser.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "post": {
+          "operationId": "AssociateSubuserWithDomainMultiple",
+          "summary": "Associate an authenticated domain with a given user, for up to five domains.",
+          "tags": [
+            "Domain Authentication"
+          ],
+          "description": "**This endpoint allows you to associate a specific authenticated domain with a subuser. It can be used to associate up to five authenticated domains.**\n\n\nThis functionality allows subusers to send mail using their parent's domain. Authenticated domains can be associated with (i.e. assigned to) subusers from a parent account. To associate an authenticated domain with a subuser, the parent account must first authenticate and validate the domain. The parent may then associate the authenticated domain via the subuser management tools.\n\n\nA subuser can have up to five associated authenticated domains. To see the domains that have already been associated with this user, you can [use the API to list the domains currently associated with the subuser](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/list-the-authenticated-domain-associated-with-a-subuser-multiple).\n\n\nWhen selecting a domain to send email from, SendGrid checks for domains in the following order and chooses the first one that appears in the hierarchy: \n1. Domain assigned by the subuser that matches the email's `From` address domain. \n2. The subuser's default domain. \n3. Domain assigned by the parent user that matches the `From` address domain. \n4. Parent user's default domain. \n5. sendgrid.net",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string",
+                      "description": "Username to associate with the authenticated domain."
+                    }
+                  },
+                  "required": [
+                    "username"
+                  ],
+                  "example": {
+                    "username": "jdoe"
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthenticatedDomainSpf"
+                  },
+                  "examples": {
+                    "response": {
+                      "value": {
+                        "id": 1,
+                        "domain": "example.com",
+                        "subdomain": "mail",
+                        "username": "jdoe",
+                        "user_id": 7,
+                        "ips": [],
+                        "custom_spf": true,
+                        "default": false,
+                        "legacy": false,
+                        "automatic_security": false,
+                        "valid": false,
+                        "dns": {
+                          "mail_server": {
+                            "host": "mail.example.com",
+                            "type": "mx",
+                            "data": "sendgrid.net",
+                            "valid": false
+                          },
+                          "subdomain_spf": {
+                            "host": "mail.example.com",
+                            "type": "txt",
+                            "data": "v=spf1 ip4:192.168.1.1 ip4:192.168.0.1 -all",
+                            "valid": false
+                          },
+                          "domain_spf": {
+                            "host": "example.com",
+                            "type": "txt",
+                            "data": "v=spf1 include:mail.example.com -all",
+                            "valid": false
+                          },
+                          "dkim": {
+                            "host": "s1._domainkey.example.com",
+                            "type": "txt",
+                            "data": "k=rsa; t=s; p=publicKey",
+                            "valid": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v3/whitelabel/links/{link_id}/subuser": null,
+      "/v3/whitelabel/links/{id}/subuser": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the branded link you want to associate.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "post": {
+          "operationId": "AssociateBrandedLinkWithSubuser",
+          "summary": "Associate a branded link with a subuser",
+          "tags": [
+            "Link Branding"
+          ],
+          "description": "**This endpoint allows you to associate a branded link with a subuser account.**\n\nLink branding can be associated with subusers from the parent account. This functionality allows subusers to send mail using their parent's link branding. To associate link branding, the parent account must first create a branded link and validate it. The parent may then associate that branded link with a subuser via the API or the [Subuser Management page of the Twilio SendGrid App](https://app.sendgrid.com/settings/subusers).",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": {
+                      "type": "string",
+                      "description": "The username of the subuser account that you want to associate the branded link with."
+                    }
+                  },
+                  "example": {
+                    "username": "jane@example.com"
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LinkBranding200"
+                  },
+                  "examples": {
+                    "response": {
+                      "value": {
+                        "id": 1,
+                        "domain": "example.com",
+                        "subdomain": "mail",
+                        "username": "john@example.com",
+                        "user_id": 7,
+                        "default": false,
+                        "valid": true,
+                        "legacy": false,
+                        "dns": {
+                          "domain_cname": {
+                            "valid": true,
+                            "type": "cname",
+                            "host": "mail.example.com",
+                            "data": "sendgrid.net"
+                          },
+                          "owner_cname": {
+                            "valid": true,
+                            "type": "cname",
+                            "host": "7.example.com",
+                            "data": "sendgrid.net"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v3/marketing/contacts/{contact_id}/identifiers": null,
+      "/v3/marketing/contacts/{id}/identifiers": {
+        "delete": {
+          "operationId": "DeleteContactIdentifier",
+          "summary": "Delete a Contact Identifier",
+          "tags": [
+            "Contacts"
+          ],
+          "description": "**This endpoint can be used to delete one identifier from a contact.**\n\nDeletion jobs are processed asynchronously.\n\nNote this is different from deleting a contact. If the contact has only one identifier, the asynchronous request will fail. All contacts are required to have at least one identifier.\n\nThe request body field `identifier_type` must have a valid value of \"EMAIL\", \"PHONENUMBERID\", \"EXTERNALID\", or \"ANONYMOUSID\".\n",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "Must be set to the `contact_id` of the contact you want to remove the identifier from.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "identifier_type": {
+                      "type": "string",
+                      "description": "The type of identifier you are removing from the contact.",
+                      "$ref": "#/components/schemas/IdentifierType"
+                    },
+                    "identifier_value": {
+                      "type": "string",
+                      "description": "The value of the identifier you want to remove from the contact."
+                    }
+                  },
+                  "required": [
+                    "identifier_type",
+                    "identifier_value"
+                  ],
+                  "example": {
+                    "identifier_type": "PHONENUMBERID",
+                    "identifier_value": "15555555555"
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "202": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "description": "Indicates that the deletion is queued for processing. Check the job status with the Import Contacts Status endpoint.",
+                    "properties": {
+                      "job_id": {
+                        "type": "object",
+                        "description": "The deletion job ID."
+                      }
+                    },
+                    "required": [
+                      "job_id"
+                    ]
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "errors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    },
+                    "required": [
+                      "errors"
+                    ]
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/MarketingContacts401"
+            },
+            "403": {
+              "$ref": "#/components/responses/MarketingContacts403"
+            },
+            "404": {
+              "$ref": "#/components/responses/MarketingContacts404"
+            },
+            "500": {
+              "$ref": "#/components/responses/MarketingContacts500"
+            }
+          }
+        }
+      },
+      "/v3/sso/integrations/{integration_id}/certificates": null,
+      "/v3/sso/integrations/{id}/certificates": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "An ID that matches a certificate to a specific IdP integration.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "get": {
+          "operationId": "ListSsoIntegrationCertificate",
+          "summary": "Get All SSO Certificates by Integration",
+          "tags": [
+            "SSO Certificates"
+          ],
+          "description": "**This endpoint allows you to retrieve all your IdP configurations by configuration ID.**\n\nThe `integration_id` expected by this endpoint is the `id` returned in the response by the \"Get All SSO Integrations\" endpoint.",
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/SsoCertificateBody"
+                    }
+                  },
+                  "examples": {
+                    "response": {
+                      "value": [
+                        {
+                          "public_certificate": "<your x509 certificate>",
+                          "id": 66138975,
+                          "not_before": 1621289880,
+                          "not_after": 1621289880,
+                          "intergration_id": "b0b98502-9408-4b24-9e3d-31ed7cb15312"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/Sso400"
+            },
+            "401": {
+              "$ref": "#/components/responses/Sso401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Sso403"
+            },
+            "429": {
+              "$ref": "#/components/responses/Sso429"
+            },
+            "500": {
+              "$ref": "#/components/responses/Sso500"
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/v3/access_settings/whitelist/{rule_id}": "rule",
+    "/v3/clients/{client_type}": "client",
+    "/v3/logs/{sg_message_id}": "log",
+    "/v3/messages/{msg_id}": "message",
+    "/v3/messages/download/{download_uuid}": "download",
+    "/v3/send_ips/pools/{poolid}": "pool",
+    "/v3/partners/accounts/{accountID}": "account",
+    "/v3/sso/certificates/{cert_id}": "certificate",
+    "/v3/contactdb/exports/{id}": "export",
+    "/v3/designs/{id}": "design",
+    "/v3/designs/pre-builts/{id}": "preBuilt",
+    "/v3/marketing/contacts/exports/{id}": "export",
+    "/v3/marketing/contacts/imports/{id}": "import",
+    "/v3/marketing/contacts/{id}": "contact",
+    "/v3/marketing/integrations/{id}": "integration",
+    "/v3/marketing/lists/{id}": "list",
+    "/v3/marketing/senders/{id}": "sender",
+    "/v3/marketing/singlesends/{id}": "singlesend",
+    "/v3/marketing/stats/automations/{id}": "automation",
+    "/v3/marketing/stats/singlesends/{id}": "singlesend",
+    "/v3/sso/integrations/{id}": "integration",
+    "/v3/sso/teammates/{username}": "teammate",
+    "/v3/suppression/blocks/{email}": "block",
+    "/v3/suppression/bounces/{email}": "bounce",
+    "/v3/suppression/invalid_emails/{email}": "invalidEmail",
+    "/v3/suppression/spam_reports/{email}": "spamReport",
+    "/v3/teammates/{username}": "teammate",
+    "/v3/user/webhooks/event/settings/{id}": "setting",
+    "/v3/user/webhooks/security/policies/{id}": "policy",
+    "/v3/verified_senders/{id}": "verifiedSender",
+    "/v3/whitelabel/domains/{id}": "domain",
+    "/v3/whitelabel/ips/{id}": "ip",
+    "/v3/whitelabel/links/{id}": "link",
+    "/v3/marketing/segments/2.0": "v2",
+    "/v3/ips/warmup/{ip_address}": "warmingUp",
+    "/v3/user/scheduled_sends/{batch_id}": "scheduledSend"
+  },
+  "operations": {
+    "GET /v3/validations/email/jobs": "list",
+    "GET /v3/marketing/senders": "list",
+    "GET /v3/partners/accounts": "list",
+    "GET /v3/partners/accounts/{accountID}/offerings": "list",
+    "GET /v3/partners/offerings": "list",
+    "GET /v3/verified_senders": "list",
+    "GET /v3/marketing/stats/automations": "list",
+    "GET /v3/marketing/stats/automations/{id}/links": "list",
+    "GET /v3/marketing/stats/singlesends": "list",
+    "GET /v3/marketing/stats/singlesends/{id}/links": "list",
+    "GET /v3/marketing/lists": "list",
+    "GET /v3/access_settings/activity": "list",
+    "GET /v3/access_settings/whitelist": "list",
+    "GET /v3/designs": "list",
+    "GET /v3/designs/pre-builts": "list",
+    "GET /v3/send_ips/ips": "list",
+    "GET /v3/send_ips/ips/{ip}/subusers": "list",
+    "GET /v3/send_ips/pools": "list",
+    "GET /v3/send_ips/pools/{poolid}/ips": "list",
+    "GET /v3/contactdb/custom_fields": "list",
+    "GET /v3/contactdb/lists": "list",
+    "GET /v3/contactdb/lists/{list_id}/recipients": "list",
+    "GET /v3/contactdb/recipients": "list",
+    "GET /v3/contactdb/recipients/{recipient_id}/lists": "list",
+    "GET /v3/contactdb/segments": "list",
+    "GET /v3/contactdb/segments/{segment_id}/recipients": "list",
+    "GET /v3/contactdb/exports": "list",
+    "GET /v3/api_keys": "list",
+    "GET /v3/messages": "list",
+    "GET /v3/teammates": "list",
+    "GET /v3/teammates/pending": "list",
+    "GET /v3/user/webhooks/parse/settings": "list",
+    "GET /v3/user/webhooks/security/policies": "list",
+    "GET /v3/templates": "list",
+    "GET /v3/marketing/singlesends": "list",
+    "GET /v3/marketing/singlesends/categories": "list",
+    "GET /v3/campaigns": "list",
+    "GET /v3/marketing/contacts/exports": "list",
+    "GET /v3/senders": "list",
+    "GET /v3/marketing/integrations": "list",
+    "GET /v3/marketing/segments": "list",
+    "GET /v3/marketing/segments/2.0": "list",
+    "POST /v3/designs/{id}": "duplicate",
+    "PATCH /v3/designs/{id}": "update",
+    "POST /v3/designs/pre-builts/{id}": "duplicate",
+    "POST /v3/templates/{template_id}": "duplicate",
+    "PATCH /v3/templates/{template_id}": "update",
+    "POST /v3/marketing/singlesends/{id}": "duplicate",
+    "PATCH /v3/marketing/singlesends/{id}": "update",
+    "POST /v3/contactdb/lists/{list_id}/recipients/{recipient_id}": "add",
+    "POST /v3/marketing/segments/2.0/refresh/{segment_id}": "refresh",
+    "PUT /v3/marketing/contacts": "addOrUpdate",
+    "PUT /v3/marketing/contacts/imports": "create",
+    "PUT /v3/validations/email/jobs": "create",
+    "PUT /v3/marketing/singlesends/{id}/schedule": "create",
+    "POST /v3/marketing/contacts/batch": "get",
+    "POST /v3/marketing/contacts/search/emails": "get",
+    "POST /v3/marketing/contacts/search/identifiers/{identifier_type}": "get",
+    "POST /v3/logs": "search",
+    "POST /v3/verified_senders/resend/{id}": "send",
+    "GET /v3/ips/warmup/{ip_address}": "get"
+  }
+}

@@ -1,0 +1,41 @@
+public import Coder
+public import IETF_RFC_3339
+public import IETF_RFC_9562
+public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
+public import JSON_Macros
+
+extension Twilio.SendGrid {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SegmentSummary: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var contactsCount: Int64
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var sampleUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String?
+        public var parentListId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var nextSampleUpdate: String?
+
+        public init(
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            contactsCount: Int64,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            sampleUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String? = nil,
+            parentListId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            nextSampleUpdate: String? = nil
+        ) {
+            self.id = id
+            self.contactsCount = contactsCount
+            self.createdAt = createdAt
+            self.sampleUpdatedAt = sampleUpdatedAt
+            self.updatedAt = updatedAt
+            self.name = name
+            self.parentListId = parentListId
+            self.nextSampleUpdate = nextSampleUpdate
+        }
+    }
+}

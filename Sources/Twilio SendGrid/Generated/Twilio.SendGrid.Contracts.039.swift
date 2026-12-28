@@ -1,0 +1,25 @@
+public import Twilio_SendGrid_Contracts_1
+public import Twilio_SendGrid_Types
+
+extension Twilio.SendGrid.Path.V3.User.Settings {
+    public struct EnforcedTls: Sendable {
+        package let contract: TwilioSendGridContracts.API
+    }
+}
+
+extension Twilio.SendGrid.Path.V3.User.Settings {
+    public var enforcedTls: Twilio.SendGrid.Path.V3.User.Settings.EnforcedTls { .init(contract: contract) }
+}
+
+extension Twilio.SendGrid.Path.V3.User.Settings.EnforcedTls {
+    public func get(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.EnforcedTlsRequestResponse {
+        try await self.contract.v3.user.settings.enforcedTls.get(TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.GetHeaders(onBehalfOf: onBehalfOf))
+    }
+
+    public func update(
+        _ headers: TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.UpdateHeaders,
+        _ request: TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.Update
+    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.EnforcedTlsRequestResponse {
+        try await self.contract.v3.user.settings.enforcedTls.update(headers, request)
+    }
+}

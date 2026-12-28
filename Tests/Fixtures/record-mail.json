@@ -1,0 +1,49 @@
+{
+  "calls": {
+    "GET /v3/mail/batch/{batch_id}": "v3.mail.batch(_:).get",
+    "POST /v3/mail/batch": "v3.mail.batch.create",
+    "POST /v3/mail/send": "v3.mail.send.create"
+  },
+  "cases": {
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Attachments.Disposition": {
+      "attachment": "attachment",
+      "inline": "inline"
+    }
+  },
+  "nested": [
+    "Twilio.SendGrid.Mail.API.V3.Mail.Batch.Request.CreateHeaders",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Batch.Request.CreateHeaders.Values",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Batch.Request.GetHeaders",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Batch.Request.GetHeaders.Values",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Asm",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Attachments",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Attachments.Disposition",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Content",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.BypassBounceManagement",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.BypassListManagement",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.BypassSpamManagement",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.BypassUnsubscribeManagement",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.Footer",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.MailSettings.SandboxMode",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.Personalizations",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.TrackingSettings",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.TrackingSettings.ClickTracking",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.TrackingSettings.Ganalytics",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.TrackingSettings.OpenTracking",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.Create.TrackingSettings.SubscriptionTracking",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.CreateHeaders",
+    "Twilio.SendGrid.Mail.API.V3.Mail.Send.Request.CreateHeaders.Values"
+  ],
+  "operations": {
+    "GET /v3/mail/batch/{batch_id}": "v3.mail.batch.get(batchId:_:)",
+    "POST /v3/mail/batch": "v3.mail.batch.create(_:)",
+    "POST /v3/mail/send": "v3.mail.send.create(_:_:)"
+  },
+  "types": {
+    "MailBatchResponse": "MailBatchResponse",
+    "MailFrom": "MailFrom",
+    "MailTo": "MailTo"
+  }
+}

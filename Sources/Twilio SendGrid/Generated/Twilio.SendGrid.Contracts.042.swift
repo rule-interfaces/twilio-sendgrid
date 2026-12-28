@@ -1,0 +1,18 @@
+public import Twilio_SendGrid_Contracts_1
+public import Twilio_SendGrid_Types
+
+extension Twilio.SendGrid.Path.V3.User {
+    public struct Credits: Sendable {
+        package let contract: TwilioSendGridContracts.API
+    }
+}
+
+extension Twilio.SendGrid.Path.V3.User {
+    public var credits: Twilio.SendGrid.Path.V3.User.Credits { .init(contract: contract) }
+}
+
+extension Twilio.SendGrid.Path.V3.User.Credits {
+    public func get(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Credits.Reply.Get {
+        try await self.contract.v3.user.credits.get(TwilioSendGridContracts1.V3.User.Credits.Request.GetHeaders(onBehalfOf: onBehalfOf))
+    }
+}
