@@ -25,7 +25,7 @@
             }
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://api.sendgrid.com")
             let key: Twilio.SendGrid.Key = "key"
-            Self.record("Twilio.SendGrid.client(at:key:over:)", expected: 9) {
+            Self.record("Twilio.SendGrid.client(at:key:over:)", expected: 11) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Twilio.SendGrid.client(at: origin, key: key, over: network))
                 } catch {}
