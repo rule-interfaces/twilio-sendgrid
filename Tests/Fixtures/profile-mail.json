@@ -1,4 +1,5 @@
 {
   "namespace": "Twilio.SendGrid.Mail",
-  "module": "Twilio SendGrid Mail"
+  "module": "Twilio Send Grid Mail",
+  "typesModule": "Twilio Send Grid Mail Types"
 }

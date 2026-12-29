@@ -9,17 +9,17 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/twilio-sendgrid", branch: "main")`
-- `.product(name: "Twilio SendGrid", package: "twilio-sendgrid")`
-- `.product(name: "Twilio SendGrid Mail", package: "twilio-sendgrid")`
-- `.product(name: "Twilio SendGrid HTTP Client", package: "twilio-sendgrid")`, which needs `traits: ["HTTPClient"]` on the `.package` line
-- `.product(name: "Twilio SendGrid Test Support", package: "twilio-sendgrid")`
+- `.product(name: "Twilio Send Grid", package: "twilio-sendgrid")`
+- `.product(name: "Twilio Send Grid Mail", package: "twilio-sendgrid")`
+- `.product(name: "Twilio Send Grid HTTP Client", package: "twilio-sendgrid")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Twilio Send Grid Test Support", package: "twilio-sendgrid")`
 
 ## Products
 
-- `Twilio SendGrid` (library)
-- `Twilio SendGrid Mail` (library)
-- `Twilio SendGrid HTTP Client` (library)
-- `Twilio SendGrid Test Support` (library)
+- `Twilio Send Grid` (library)
+- `Twilio Send Grid Mail` (library)
+- `Twilio Send Grid HTTP Client` (library)
+- `Twilio Send Grid Test Support` (library)
 
 ## Traits
 

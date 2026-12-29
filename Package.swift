@@ -12,14 +12,14 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Twilio SendGrid", targets: ["Twilio SendGrid"]),
-        .library(name: "Twilio SendGrid Mail", targets: ["Twilio SendGrid Mail"]),
-        .library(name: "Twilio SendGrid HTTP Client", targets: ["Twilio SendGrid HTTP Client"]),
-        .library(name: "Twilio SendGrid Test Support", targets: ["Twilio SendGrid Test Support"]),
+        .library(name: "Twilio Send Grid", targets: ["Twilio Send Grid"]),
+        .library(name: "Twilio Send Grid Mail", targets: ["Twilio Send Grid Mail"]),
+        .library(name: "Twilio Send Grid HTTP Client", targets: ["Twilio Send Grid HTTP Client"]),
+        .library(name: "Twilio Send Grid Test Support", targets: ["Twilio Send Grid Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Twilio SendGrid HTTP Client: the address of each region and the account's key over http-client"),
-        .trait(name: "Generator", description: "Twilio SendGrid Generator: writes the Generated folders from the pinned descriptions"),
+        .trait(name: "HTTPClient", description: "Twilio Send Grid HTTP Client: the address of each region and the account's key over http-client"),
+        .trait(name: "Generator", description: "Twilio Send Grid Generator: writes the Generated folders from the pinned descriptions"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -51,7 +51,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Twilio SendGrid Access",
+            name: "Twilio Send Grid Access",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -67,9 +67,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Mail Types",
+            name: "Twilio Send Grid Mail Types",
             dependencies: [
-                .target(name: "Twilio SendGrid Access"),
+                .target(name: "Twilio Send Grid Access"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Email", package: "email"),
                 .product(name: "Email JSON", package: "email"),
@@ -78,9 +78,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Mail",
+            name: "Twilio Send Grid Mail",
             dependencies: [
-                .target(name: "Twilio SendGrid Mail Types"),
+                .target(name: "Twilio Send Grid Mail Types"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -96,9 +96,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Types",
+            name: "Twilio Send Grid Types",
             dependencies: [
-                .target(name: "Twilio SendGrid Access"),
+                .target(name: "Twilio Send Grid Access"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Domain", package: "domain"),
@@ -117,9 +117,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Contracts 1",
+            name: "Twilio Send Grid Contracts 1",
             dependencies: [
-                .target(name: "Twilio SendGrid Types"),
+                .target(name: "Twilio Send Grid Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Domain", package: "domain"),
@@ -152,9 +152,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Contracts 2",
+            name: "Twilio Send Grid Contracts 2",
             dependencies: [
-                .target(name: "Twilio SendGrid Types"),
+                .target(name: "Twilio Send Grid Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -184,9 +184,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Contracts 3",
+            name: "Twilio Send Grid Contracts 3",
             dependencies: [
-                .target(name: "Twilio SendGrid Types"),
+                .target(name: "Twilio Send Grid Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -216,9 +216,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Contracts 4",
+            name: "Twilio Send Grid Contracts 4",
             dependencies: [
-                .target(name: "Twilio SendGrid Types"),
+                .target(name: "Twilio Send Grid Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -241,13 +241,13 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid",
+            name: "Twilio Send Grid",
             dependencies: [
-                .target(name: "Twilio SendGrid Contracts 1"),
-                .target(name: "Twilio SendGrid Contracts 2"),
-                .target(name: "Twilio SendGrid Contracts 3"),
-                .target(name: "Twilio SendGrid Contracts 4"),
-                .target(name: "Twilio SendGrid Types"),
+                .target(name: "Twilio Send Grid Contracts 1"),
+                .target(name: "Twilio Send Grid Contracts 2"),
+                .target(name: "Twilio Send Grid Contracts 3"),
+                .target(name: "Twilio Send Grid Contracts 4"),
+                .target(name: "Twilio Send Grid Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Email", package: "email"),
                 .product(name: "Form", package: "form"),
@@ -264,9 +264,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid HTTP Client",
+            name: "Twilio Send Grid HTTP Client",
             dependencies: [
-                .target(name: "Twilio SendGrid Access"),
+                .target(name: "Twilio Send Grid Access"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -276,25 +276,25 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Twilio SendGrid Test Support",
+            name: "Twilio Send Grid Test Support",
             dependencies: [
-                .target(name: "Twilio SendGrid"),
-                .target(name: "Twilio SendGrid Mail"),
+                .target(name: "Twilio Send Grid"),
+                .target(name: "Twilio Send Grid Mail"),
             ]
         ),
         .executableTarget(
-            name: "Twilio SendGrid Generator",
+            name: "Twilio Send Grid Generator",
             dependencies: [
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
-            name: "Twilio SendGrid Tests",
+            name: "Twilio Send Grid Tests",
             dependencies: [
-                .target(name: "Twilio SendGrid"),
-                .target(name: "Twilio SendGrid Mail"),
-                .target(name: "Twilio SendGrid HTTP Client"),
-                .target(name: "Twilio SendGrid Test Support"),
+                .target(name: "Twilio Send Grid"),
+                .target(name: "Twilio Send Grid Mail"),
+                .target(name: "Twilio Send Grid HTTP Client"),
+                .target(name: "Twilio Send Grid Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -307,11 +307,11 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Twilio SendGrid Test Support Tests",
+            name: "Twilio Send Grid Test Support Tests",
             dependencies: [
-                .target(name: "Twilio SendGrid"),
-                .target(name: "Twilio SendGrid Mail"),
-                .target(name: "Twilio SendGrid Test Support"),
+                .target(name: "Twilio Send Grid"),
+                .target(name: "Twilio Send Grid Mail"),
+                .target(name: "Twilio Send Grid Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),

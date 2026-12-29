@@ -1,6 +1,7 @@
 {
   "namespace": "Twilio.SendGrid",
-  "module": "Twilio SendGrid",
+  "module": "Twilio Send Grid",
+  "typesModule": "Twilio Send Grid Types",
   "also": [
     "Tests/Fixtures/tsg_alerts_v3.json",
     "Tests/Fixtures/tsg_api_keys_v3.json",
