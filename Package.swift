@@ -280,9 +280,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Twilio SendGrid"),
                 .target(name: "Twilio SendGrid Mail"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
             ]
         ),
         .executableTarget(
@@ -318,7 +315,6 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
             ]
         ),
     ],
