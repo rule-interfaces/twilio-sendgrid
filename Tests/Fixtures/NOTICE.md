@@ -1,12 +1,13 @@
 # Notice
 
-The forty-six `tsg_*.json` files in this folder are Twilio's description of the SendGrid API, copied from
-https://github.com/twilio/sendgrid-oai at commit `f638500` (the release commit `6044fa3` and a later change to the
-changelog only), where they stand in the folder `spec/json` under the same names. They were copied on 28 December
-2026. They are unchanged.
+The `tsg_*.json` files in this folder are Twilio's description of the SendGrid API, copied from
+https://github.com/twilio/sendgrid-oai, where they stand in the folder `spec/json` under the same names. The weekly update (`.github/workflows/update.yml`)
+copies them again, from the addresses in `source.json`, so the history of each file says when its copy was
+made. A file that Twilio adds there is not taken until it is named in `source.json` and in a profile. They are unchanged.
 
 They are Copyright (c) 2024 Twilio and licensed under the MIT License, whose text stands in `LICENSE` beside them as it
-stands in that repository. No file states other terms. This package is not affiliated with Twilio or SendGrid.
+stands in that repository; the update stops when that text changes. No file stated other terms when the package was
+made. This package is not affiliated with Twilio or SendGrid.
 
 ## Parts
 
