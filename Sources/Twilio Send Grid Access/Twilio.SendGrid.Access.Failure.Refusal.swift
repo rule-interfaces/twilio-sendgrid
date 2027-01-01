@@ -42,16 +42,15 @@ extension Twilio.SendGrid.Access.Failure.Refusal: Coding {
         var members: [(key: String, value: JSON)] = []
         if let reason { members.append((key: "message", value: .string(reason))) }
         if let field { members.append((key: "field", value: .string(field))) }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Twilio.SendGrid.Access.Failure.Explanation.coder.serialize(
-                Twilio.SendGrid.Access.Failure.Explanation(errors: [.object(members)]),
-                into: &text
+            text = try Twilio.SendGrid.Access.Failure.Explanation.coder.serialize(
+                Twilio.SendGrid.Access.Failure.Explanation(errors: [.object(members)])
             )
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
