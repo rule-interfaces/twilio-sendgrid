@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb {
     public struct Lists: Sendable {
@@ -16,11 +15,11 @@ extension Twilio.SendGrid.Path.V3.Contactdb.Lists {
         try await self.contract.v3.contactdb.lists.list(TwilioSendGridContracts2.V3.Contactdb.Lists.Request.ListHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func create(
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Lists.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts2.V3.Contactdb.Lists.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbList2xx {
-        try await self.contract.v3.contactdb.lists.create(headers, request)
+    public func create(name: String, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbList2xx {
+        try await self.contract.v3.contactdb.lists.create(
+            TwilioSendGridContracts2.V3.Contactdb.Lists.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.Contactdb.Lists.Request.Create(name: name)
+        )
     }
 
     public func delete(_ headers: TwilioSendGridContracts2.V3.Contactdb.Lists.Request.DeleteHeaders, _ request: [Int64]) async throws(Twilio.SendGrid.Failure) {

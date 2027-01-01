@@ -47,7 +47,7 @@ extension TwilioSendGridMailContracts.API.V3.Mail.Batch {
 }
 
 extension TwilioSendGridMailContracts.API.V3.Mail.Batch.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -57,7 +57,7 @@ extension TwilioSendGridMailContracts.API.V3.Mail.Batch.Request {
 }
 
 extension TwilioSendGridMailContracts.API.V3.Mail.Batch.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

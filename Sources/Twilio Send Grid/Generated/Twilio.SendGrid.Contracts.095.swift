@@ -2,7 +2,6 @@ public import Coder
 import Form_IETF_RFC_4122
 public import IETF_RFC_9562
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Marketing.Stats.Singlesend {
     public struct Links: Sendable {

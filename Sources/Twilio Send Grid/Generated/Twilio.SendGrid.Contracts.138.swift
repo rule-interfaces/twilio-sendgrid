@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb {
     public struct Segments: Sendable {
@@ -17,9 +16,15 @@ extension Twilio.SendGrid.Path.V3.Contactdb.Segments {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.Create
+        name: String,
+        conditions: [Twilio.SendGrid.ContactdbSegmentsConditions],
+        listId: Int64? = nil,
+        recipientCount: Double? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbSegmentsId200 {
-        try await self.contract.v3.contactdb.segments.create(headers, request)
+        try await self.contract.v3.contactdb.segments.create(
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.Create(name: name, conditions: conditions, listId: listId, recipientCount: recipientCount)
+        )
     }
 }

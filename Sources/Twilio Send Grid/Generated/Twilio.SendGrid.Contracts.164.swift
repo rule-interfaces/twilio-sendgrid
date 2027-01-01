@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_3
+import Twilio_Send_Grid_Contracts_3
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Recipients {
@@ -12,10 +12,10 @@ extension Twilio.SendGrid.Path.V3.Recipients {
 }
 
 extension Twilio.SendGrid.Path.V3.Recipients.Erasejob {
-    public func create(
-        _ headers: TwilioSendGridContracts3.V3.Recipients.Erasejob.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Recipients.Erasejob.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.RecipientsDataErasureJobId {
-        try await self.contract.v3.recipients.erasejob.create(headers, request)
+    public func create(emailAddresses: [String], onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.RecipientsDataErasureJobId {
+        try await self.contract.v3.recipients.erasejob.create(
+            TwilioSendGridContracts3.V3.Recipients.Erasejob.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Recipients.Erasejob.Request.Create(emailAddresses: emailAddresses)
+        )
     }
 }

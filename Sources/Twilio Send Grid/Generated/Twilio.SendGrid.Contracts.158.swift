@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.MailSettings {
     public struct Template: Sendable {
@@ -17,9 +16,13 @@ extension Twilio.SendGrid.Path.V3.MailSettings.Template {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts3.V3.MailSettings.Template.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.MailSettings.Template.Request.Update
+        enabled: Bool? = nil,
+        htmlContent: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.MailSettings.Template.Reply.Update {
-        try await self.contract.v3.mailSettings.template.update(headers, request)
+        try await self.contract.v3.mailSettings.template.update(
+            TwilioSendGridContracts3.V3.MailSettings.Template.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.MailSettings.Template.Request.Update(enabled: enabled, htmlContent: htmlContent)
+        )
     }
 }

@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_3
+import Twilio_Send_Grid_Contracts_3
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.MailSettings {
@@ -17,9 +17,14 @@ extension Twilio.SendGrid.Path.V3.MailSettings.BouncePurge {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts3.V3.MailSettings.BouncePurge.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.MailSettings.BouncePurge.Request.Update
+        enabled: Bool? = nil,
+        softBounces: Int64? = nil,
+        hardBounces: Int64? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.MailSettingsBouncePurge {
-        try await self.contract.v3.mailSettings.bouncePurge.update(headers, request)
+        try await self.contract.v3.mailSettings.bouncePurge.update(
+            TwilioSendGridContracts3.V3.MailSettings.BouncePurge.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.MailSettings.BouncePurge.Request.Update(enabled: enabled, softBounces: softBounces, hardBounces: hardBounces)
+        )
     }
 }

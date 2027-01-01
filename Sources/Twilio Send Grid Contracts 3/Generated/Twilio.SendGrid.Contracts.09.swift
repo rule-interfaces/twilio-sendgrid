@@ -60,7 +60,7 @@ extension TwilioSendGridContracts3.V3.MailSettings.Request {
 }
 
 extension TwilioSendGridContracts3.V3.MailSettings.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

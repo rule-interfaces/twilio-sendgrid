@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Whitelabel {
     public struct Link: Sendable {
@@ -17,11 +16,12 @@ extension Twilio.SendGrid.Path.V3.Whitelabel.Link {
         try await self.contract.v3.whitelabel.links.get(id: self.id, TwilioSendGridContracts1.V3.Whitelabel.Links.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts1.V3.Whitelabel.Links.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Whitelabel.Links.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.LinkBranding200 {
-        try await self.contract.v3.whitelabel.links.update(id: self.id, headers, request)
+    public func update(default: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.LinkBranding200 {
+        try await self.contract.v3.whitelabel.links.update(
+            id: self.id,
+            TwilioSendGridContracts1.V3.Whitelabel.Links.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.Whitelabel.Links.Request.Update(default: `default`)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

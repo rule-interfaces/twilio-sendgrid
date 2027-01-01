@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb {
     public struct CustomFields: Sendable {
@@ -16,10 +15,10 @@ extension Twilio.SendGrid.Path.V3.Contactdb.CustomFields {
         try await self.contract.v3.contactdb.customFields.list(TwilioSendGridContracts2.V3.Contactdb.CustomFields.Request.ListHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func create(
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.CustomFields.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts2.V3.Contactdb.CustomFields.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbCustomFieldId2xx {
-        try await self.contract.v3.contactdb.customFields.create(headers, request)
+    public func create(name: String? = nil, type: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbCustomFieldId2xx {
+        try await self.contract.v3.contactdb.customFields.create(
+            TwilioSendGridContracts2.V3.Contactdb.CustomFields.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.Contactdb.CustomFields.Request.Create(name: name, type: type)
+        )
     }
 }

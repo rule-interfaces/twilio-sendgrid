@@ -1,6 +1,6 @@
 public import Coder
 public import Email
-public import Twilio_Send_Grid_Contracts_3
+import Twilio_Send_Grid_Contracts_3
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Asm.Group.Suppressions {
@@ -15,10 +15,11 @@ extension Twilio.SendGrid.Path.V3.Asm.Group.Suppressions {
 }
 
 extension Twilio.SendGrid.Path.V3.Asm.Group.Suppressions.Search {
-    public func create(
-        _ headers: TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> [Coder::Coder.Text<Email::Email.Address>] {
-        try await self.contract.v3.asm.groups.suppressions.search.create(groupId: self.groupId, headers, request)
+    public func create(recipientEmails: [Coder::Coder.Text<Email::Email.Address>], onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> [Coder::Coder.Text<Email::Email.Address>] {
+        try await self.contract.v3.asm.groups.suppressions.search.create(
+            groupId: self.groupId,
+            TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search.Request.Create(recipientEmails: recipientEmails)
+        )
     }
 }

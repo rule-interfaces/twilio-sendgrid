@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_3
+import Twilio_Send_Grid_Contracts_3
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.MailSettings {
@@ -16,10 +16,10 @@ extension Twilio.SendGrid.Path.V3.MailSettings.ForwardBounce {
         try await self.contract.v3.mailSettings.forwardBounce.get(TwilioSendGridContracts3.V3.MailSettings.ForwardBounce.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts3.V3.MailSettings.ForwardBounce.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.MailSettings.ForwardBounce.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.MailSettingsForwardBounce {
-        try await self.contract.v3.mailSettings.forwardBounce.update(headers, request)
+    public func update(email: String? = nil, enabled: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.MailSettingsForwardBounce {
+        try await self.contract.v3.mailSettings.forwardBounce.update(
+            TwilioSendGridContracts3.V3.MailSettings.ForwardBounce.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.MailSettings.ForwardBounce.Request.Update(email: email, enabled: enabled)
+        )
     }
 }

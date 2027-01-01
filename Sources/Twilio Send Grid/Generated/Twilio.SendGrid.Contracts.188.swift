@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Geo {
     public struct Stats: Sendable {
@@ -13,9 +12,15 @@ extension Twilio.SendGrid.Path.V3.Geo {
 
 extension Twilio.SendGrid.Path.V3.Geo.Stats {
     public func list(
-        _ query: TwilioSendGridContracts3.V3.Geo.Stats.Request.ListQuery,
-        _ headers: TwilioSendGridContracts3.V3.Geo.Stats.Request.ListHeaders
+        startDate: String,
+        country: TwilioSendGridContracts3.V3.Geo.Stats.Request.ListQuery.Country? = nil,
+        aggregatedBy: TwilioSendGridContracts3.V3.Geo.Stats.Request.ListQuery.AggregatedBy? = nil,
+        endDate: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts3.V3.Geo.Stats.Reply.List] {
-        try await self.contract.v3.geo.stats.list(query, headers)
+        try await self.contract.v3.geo.stats.list(
+            TwilioSendGridContracts3.V3.Geo.Stats.Request.ListQuery(startDate: startDate, country: country, aggregatedBy: aggregatedBy, endDate: endDate),
+            TwilioSendGridContracts3.V3.Geo.Stats.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

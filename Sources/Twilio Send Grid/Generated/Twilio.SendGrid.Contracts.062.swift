@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User {
     public struct ScheduledSend: Sendable {
@@ -17,11 +16,12 @@ extension Twilio.SendGrid.Path.V3.User.ScheduledSend {
         try await self.contract.v3.user.scheduledSends.list(batchId: self.batchId, TwilioSendGridContracts1.V3.User.ScheduledSends.Request.ListBatchIdHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts1.V3.User.ScheduledSends.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.ScheduledSends.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) {
-        try await self.contract.v3.user.scheduledSends.update(batchId: self.batchId, headers, request)
+    public func update(status: TwilioSendGridContracts1.V3.User.ScheduledSends.Request.Update.Status, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {
+        try await self.contract.v3.user.scheduledSends.update(
+            batchId: self.batchId,
+            TwilioSendGridContracts1.V3.User.ScheduledSends.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.ScheduledSends.Request.Update(status: status)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

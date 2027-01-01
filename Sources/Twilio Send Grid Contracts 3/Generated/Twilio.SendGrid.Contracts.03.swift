@@ -51,7 +51,7 @@ extension TwilioSendGridContracts3.V3.MailSettings.AddressWhitelist {
 }
 
 extension TwilioSendGridContracts3.V3.MailSettings.AddressWhitelist.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -61,7 +61,7 @@ extension TwilioSendGridContracts3.V3.MailSettings.AddressWhitelist.Request {
 }
 
 extension TwilioSendGridContracts3.V3.MailSettings.AddressWhitelist.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -148,7 +148,7 @@ extension TwilioSendGridContracts2.V3.Ips.Reply {
 }
 
 extension TwilioSendGridContracts2.V3.Ips.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Get: Hashable, Sendable, JSON.Coded {
         public var ip: String
         public var subusers: [String]

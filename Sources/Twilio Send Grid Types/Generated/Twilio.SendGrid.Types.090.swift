@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Twilio.SendGrid {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SubuserCredits: Hashable, Sendable, JSON.Coded {
         public var type: Twilio.SendGrid.SubuserCredits.TypeValue
         public var resetFrequency: Twilio.SendGrid.SubuserCredits.ResetFrequency

@@ -61,7 +61,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Domains.Ips {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Domains.Ips.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -82,7 +82,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Domains.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Domains.Ips.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

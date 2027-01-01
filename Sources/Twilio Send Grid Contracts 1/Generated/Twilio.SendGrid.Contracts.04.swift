@@ -93,7 +93,7 @@ extension TwilioSendGridContracts1.V3.Partners.Accounts.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Partners.Accounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var tTestAccount: String?
 
         public init(tTestAccount: String? = nil) {

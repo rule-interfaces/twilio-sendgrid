@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Teammates: Sendable {
@@ -12,17 +11,17 @@ extension Twilio.SendGrid.Path.V3 {
 }
 
 extension Twilio.SendGrid.Path.V3.Teammates {
-    public func list(
-        _ query: TwilioSendGridContracts3.V3.Teammates.Request.ListQuery,
-        _ headers: TwilioSendGridContracts3.V3.Teammates.Request.ListHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Teammates.Reply.List {
-        try await self.contract.v3.teammates.list(query, headers)
+    public func list(limit: Int64? = nil, offset: Int64? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Teammates.Reply.List {
+        try await self.contract.v3.teammates.list(
+            TwilioSendGridContracts3.V3.Teammates.Request.ListQuery(limit: limit, offset: offset),
+            TwilioSendGridContracts3.V3.Teammates.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 
-    public func create(
-        _ headers: TwilioSendGridContracts3.V3.Teammates.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Teammates.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Teammates.Reply.Create {
-        try await self.contract.v3.teammates.create(headers, request)
+    public func create(email: String, scopes: [String], isAdmin: Bool, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Teammates.Reply.Create {
+        try await self.contract.v3.teammates.create(
+            TwilioSendGridContracts3.V3.Teammates.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Teammates.Request.Create(email: email, scopes: scopes, isAdmin: isAdmin)
+        )
     }
 }

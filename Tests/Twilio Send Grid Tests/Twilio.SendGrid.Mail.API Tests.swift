@@ -67,9 +67,15 @@ extension `Twilio.SendGrid.Mail.API Tests` {
     @Test
     func `a refusal says which field and why`() async throws {
         let api = Self.answering(.badRequest, #"{"errors":[{"message":"invalid request","field":"from"}]}"#)
+        let message = Self.message
 
         await #expect(throws: Twilio.SendGrid.Mail.Failure.refused(.badRequest, field: "from", reason: "invalid request")) {
-            try await api.v3.mail.send.create(.init(), Self.message)
+            try await api.v3.mail.send.create(
+                personalizations: message.personalizations,
+                from: message.from,
+                subject: message.subject,
+                content: message.content
+            )
         }
     }
 }

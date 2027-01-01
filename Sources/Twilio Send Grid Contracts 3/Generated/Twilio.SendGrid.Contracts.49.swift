@@ -77,7 +77,7 @@ extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions {
 }
 
 extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -87,7 +87,7 @@ extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -108,7 +108,7 @@ extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

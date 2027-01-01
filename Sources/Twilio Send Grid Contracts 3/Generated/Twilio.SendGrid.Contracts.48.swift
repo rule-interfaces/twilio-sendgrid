@@ -48,7 +48,7 @@ extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search {
 }
 
 extension TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Search.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

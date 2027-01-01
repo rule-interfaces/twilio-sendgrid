@@ -1,6 +1,5 @@
 public import Form
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Marketing {
     public struct Integrations: Sendable {

@@ -73,7 +73,7 @@ extension TwilioSendGridContracts3.V3.Clients.Stats.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Clients.Stats.Request {
-    public struct ListQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListQueryHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -98,7 +98,7 @@ extension TwilioSendGridContracts3.V3.Clients.Stats.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Clients.Stats.Request {
-    public struct ListClientTypeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListClientTypeHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -41,7 +41,7 @@ extension TwilioSendGridContracts4.V3.TrackingSettings {
 }
 
 extension TwilioSendGridContracts4.V3.TrackingSettings.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

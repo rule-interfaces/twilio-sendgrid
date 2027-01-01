@@ -51,7 +51,7 @@ extension TwilioSendGridContracts1.V3.User.Username {
 }
 
 extension TwilioSendGridContracts1.V3.User.Username.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -61,7 +61,7 @@ extension TwilioSendGridContracts1.V3.User.Username.Request {
 }
 
 extension TwilioSendGridContracts1.V3.User.Username.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

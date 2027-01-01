@@ -57,7 +57,7 @@ extension TwilioSendGridContracts2.V3.Contactdb.Segments.Recipients.Request {
 }
 
 extension TwilioSendGridContracts2.V3.Contactdb.Segments.Recipients.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -107,7 +107,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -117,7 +117,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -142,7 +142,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -152,7 +152,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -162,7 +162,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request {
-    public struct ValidateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ValidateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -321,7 +321,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.ValidateHeaders {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Ips.Reply.Validate.ValidationResults {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ARecord: Hashable, Sendable, JSON.Coded {
         public var valid: Bool
         public var reason: String?

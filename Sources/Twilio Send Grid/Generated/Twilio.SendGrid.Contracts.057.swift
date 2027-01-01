@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse {
     public struct Stats: Sendable {
@@ -13,9 +12,16 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse {
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse.Stats {
     public func list(
-        _ query: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Request.ListQuery,
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Request.ListHeaders
+        startDate: String,
+        limit: String? = nil,
+        offset: String? = nil,
+        aggregatedBy: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Request.ListQuery.AggregatedBy? = nil,
+        endDate: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Reply.List] {
-        try await self.contract.v3.user.webhooks.parse.stats.list(query, headers)
+        try await self.contract.v3.user.webhooks.parse.stats.list(
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Request.ListQuery(startDate: startDate, limit: limit, offset: offset, aggregatedBy: aggregatedBy, endDate: endDate),
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Stats.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

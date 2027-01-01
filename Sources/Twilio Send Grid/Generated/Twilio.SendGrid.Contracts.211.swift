@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Suppression.Bounces {
     public struct Classification: Sendable {
@@ -14,9 +13,14 @@ extension Twilio.SendGrid.Path.V3.Suppression.Bounces {
 
 extension Twilio.SendGrid.Path.V3.Suppression.Bounces.Classification {
     public func get(
-        _ query: TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request.GetClassificationQuery,
-        _ headers: TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request.GetClassificationHeaders
+        startDate: String? = nil,
+        endDate: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Reply.GetClassification {
-        try await self.contract.v3.suppression.bounces.classifications.get(classification: self.classification, query, headers)
+        try await self.contract.v3.suppression.bounces.classifications.get(
+            classification: self.classification,
+            TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request.GetClassificationQuery(startDate: startDate, endDate: endDate),
+            TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request.GetClassificationHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

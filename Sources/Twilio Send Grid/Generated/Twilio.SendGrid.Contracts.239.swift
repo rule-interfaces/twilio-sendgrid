@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Campaign: Sendable {
@@ -18,10 +17,18 @@ extension Twilio.SendGrid.Path.V3.Campaign {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts2.V3.Campaigns.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts2.V3.Campaigns.Request.Update
+        title: String,
+        subject: String,
+        categories: [String],
+        htmlContent: String,
+        plainContent: String,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.Campaigns2xx {
-        try await self.contract.v3.campaigns.update(campaignId: self.campaignId, headers, request)
+        try await self.contract.v3.campaigns.update(
+            campaignId: self.campaignId,
+            TwilioSendGridContracts2.V3.Campaigns.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.Campaigns.Request.Update(title: title, subject: subject, categories: categories, htmlContent: htmlContent, plainContent: plainContent)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

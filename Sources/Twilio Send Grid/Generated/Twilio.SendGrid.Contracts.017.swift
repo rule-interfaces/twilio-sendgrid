@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Whitelabel.Domains {
     public struct Default: Sendable {
@@ -12,10 +11,10 @@ extension Twilio.SendGrid.Path.V3.Whitelabel.Domains {
 }
 
 extension Twilio.SendGrid.Path.V3.Whitelabel.Domains.Default {
-    public func list(
-        _ query: TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Request.ListQuery,
-        _ headers: TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Request.ListHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Reply.List] {
-        try await self.contract.v3.whitelabel.domains.`default`.list(query, headers)
+    public func list(domain: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Reply.List] {
+        try await self.contract.v3.whitelabel.domains.`default`.list(
+            TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Request.ListQuery(domain: domain),
+            TwilioSendGridContracts1.V3.Whitelabel.Domains.Default.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

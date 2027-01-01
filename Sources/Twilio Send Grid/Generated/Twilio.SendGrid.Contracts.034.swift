@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Validations {
     public struct Email: Sendable {

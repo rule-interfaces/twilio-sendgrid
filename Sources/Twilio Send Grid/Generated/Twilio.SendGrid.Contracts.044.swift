@@ -1,5 +1,5 @@
 public import JSON
-public import Twilio_Send_Grid_Contracts_1
+import Twilio_Send_Grid_Contracts_1
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User {
@@ -13,10 +13,10 @@ extension Twilio.SendGrid.Path.V3.User {
 }
 
 extension Twilio.SendGrid.Path.V3.User.Password {
-    public func replace(
-        _ headers: TwilioSendGridContracts1.V3.User.Password.Request.ReplaceHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Password.Request.Replace
-    ) async throws(Twilio.SendGrid.Failure) -> JSON {
-        try await self.contract.v3.user.password.replace(headers, request)
+    public func replace(newPassword: String, oldPassword: String, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> JSON {
+        try await self.contract.v3.user.password.replace(
+            TwilioSendGridContracts1.V3.User.Password.Request.ReplaceHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Password.Request.Replace(newPassword: newPassword, oldPassword: oldPassword)
+        )
     }
 }

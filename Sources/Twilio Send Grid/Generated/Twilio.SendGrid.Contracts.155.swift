@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_3
+import Twilio_Send_Grid_Contracts_3
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.MailSettings {
@@ -17,9 +17,14 @@ extension Twilio.SendGrid.Path.V3.MailSettings.Footer {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts3.V3.MailSettings.Footer.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.MailSettings.Footer.Request.Update
+        enabled: Bool? = nil,
+        htmlContent: String? = nil,
+        plainContent: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.MailSettingsFooter {
-        try await self.contract.v3.mailSettings.footer.update(headers, request)
+        try await self.contract.v3.mailSettings.footer.update(
+            TwilioSendGridContracts3.V3.MailSettings.Footer.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.MailSettings.Footer.Request.Update(enabled: enabled, htmlContent: htmlContent, plainContent: plainContent)
+        )
     }
 }

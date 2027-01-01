@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.AccessSettings {
     public struct Activity: Sendable {
@@ -12,10 +11,10 @@ extension Twilio.SendGrid.Path.V3.AccessSettings {
 }
 
 extension Twilio.SendGrid.Path.V3.AccessSettings.Activity {
-    public func list(
-        _ query: TwilioSendGridContracts2.V3.AccessSettings.Activity.Request.ListQuery,
-        _ headers: TwilioSendGridContracts2.V3.AccessSettings.Activity.Request.ListHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.AccessSettings.Activity.Reply.List {
-        try await self.contract.v3.accessSettings.activity.list(query, headers)
+    public func list(limit: Int64? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.AccessSettings.Activity.Reply.List {
+        try await self.contract.v3.accessSettings.activity.list(
+            TwilioSendGridContracts2.V3.AccessSettings.Activity.Request.ListQuery(limit: limit),
+            TwilioSendGridContracts2.V3.AccessSettings.Activity.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

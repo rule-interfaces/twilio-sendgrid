@@ -41,7 +41,7 @@ extension TwilioSendGridMailContracts.API.V3.Mail.Send {
 }
 
 extension TwilioSendGridMailContracts.API.V3.Mail.Send.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var contentEncoding: String?
 
         public init(contentEncoding: String? = nil) {

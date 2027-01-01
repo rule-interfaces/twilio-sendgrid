@@ -70,7 +70,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Reques
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request {
-    public struct GetQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetQueryHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -93,7 +93,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Reques
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Classifications.Request {
-    public struct GetClassificationHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetClassificationHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_4
+import Twilio_Send_Grid_Contracts_4
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.TrackingSettings {
@@ -17,9 +17,24 @@ extension Twilio.SendGrid.Path.V3.TrackingSettings.GoogleAnalytics {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts4.V3.TrackingSettings.GoogleAnalytics.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts4.V3.TrackingSettings.GoogleAnalytics.Request.Update
+        enabled: Bool? = nil,
+        utmCampaign: String? = nil,
+        utmContent: String? = nil,
+        utmMedium: String? = nil,
+        utmSource: String? = nil,
+        utmTerm: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.GoogleAnalyticsSettings {
-        try await self.contract.v3.trackingSettings.googleAnalytics.update(headers, request)
+        try await self.contract.v3.trackingSettings.googleAnalytics.update(
+            TwilioSendGridContracts4.V3.TrackingSettings.GoogleAnalytics.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts4.V3.TrackingSettings.GoogleAnalytics.Request.Update(
+                enabled: enabled,
+                utmCampaign: utmCampaign,
+                utmContent: utmContent,
+                utmMedium: utmMedium,
+                utmSource: utmSource,
+                utmTerm: utmTerm
+            )
+        )
     }
 }

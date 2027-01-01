@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb.Recipients {
     public struct Search: Sendable {
@@ -12,11 +11,11 @@ extension Twilio.SendGrid.Path.V3.Contactdb.Recipients {
 }
 
 extension Twilio.SendGrid.Path.V3.Contactdb.Recipients.Search {
-    public func get(
-        _ query: TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Request.GetQuery,
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Request.GetHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Reply.Get {
-        try await self.contract.v3.contactdb.recipients.search.get(query, headers)
+    public func get(fieldName: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Reply.Get {
+        try await self.contract.v3.contactdb.recipients.search.get(
+            TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Request.GetQuery(fieldName: fieldName),
+            TwilioSendGridContracts2.V3.Contactdb.Recipients.Search.Request.GetHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 
     public func create(

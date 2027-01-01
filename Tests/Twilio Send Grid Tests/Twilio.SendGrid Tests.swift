@@ -23,7 +23,7 @@
                 return HTTP.Router.Response(status: .ok, headers: [], content: #"{"result":[]}"#.utf8.map(Byte.init(bitPattern:)))
             }
             let client = try Twilio.SendGrid.client(at: Twilio.SendGrid.origin(of: .eu), key: "key", over: network)
-            _ = try await Twilio.SendGrid.Path(Twilio.SendGrid.API(over: client)).v3.apiKeys.create(.init(), .init(name: "Ada", scopes: ["mail.send"]))
+            _ = try await Twilio.SendGrid.Path(Twilio.SendGrid.API(over: client)).v3.apiKeys.create(name: "Ada", scopes: ["mail.send"])
             let request = try #require(asked.withLock { $0.first })
 
             #expect(request.method == .post)

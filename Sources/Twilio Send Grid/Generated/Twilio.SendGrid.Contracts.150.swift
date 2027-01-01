@@ -1,5 +1,5 @@
+public import JSON
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Senders: Sendable {
@@ -17,9 +17,30 @@ extension Twilio.SendGrid.Path.V3.Senders {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts3.V3.Senders.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Senders.Request.Create
+        nickname: String,
+        address: String,
+        city: String,
+        country: String,
+        from: JSON? = nil,
+        replyTo: JSON? = nil,
+        address2: String? = nil,
+        state: String? = nil,
+        zip: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.SenderId {
-        try await self.contract.v3.senders.create(headers, request)
+        try await self.contract.v3.senders.create(
+            TwilioSendGridContracts3.V3.Senders.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Senders.Request.Create(
+                nickname: nickname,
+                address: address,
+                city: city,
+                country: country,
+                from: from,
+                replyTo: replyTo,
+                address2: address2,
+                state: state,
+                zip: zip
+            )
+        )
     }
 }

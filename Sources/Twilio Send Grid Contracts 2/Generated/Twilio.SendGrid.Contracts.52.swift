@@ -96,7 +96,7 @@ extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
 }
 
 extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -106,7 +106,7 @@ extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
 }
 
 extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -116,7 +116,7 @@ extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
 }
 
 extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
-    public struct AddHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AddHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -126,7 +126,7 @@ extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
 }
 
 extension TwilioSendGridContracts2.V3.Contactdb.Lists.Recipients.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -105,7 +105,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
-    public struct ListQueryHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListQueryHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -115,7 +115,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
-    public struct DeleteHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders2: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -138,7 +138,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
-    public struct ListEmailHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListEmailHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -148,7 +148,7 @@ extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Suppression.Bounces.Request {
-    public struct DeleteEmailHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteEmailHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

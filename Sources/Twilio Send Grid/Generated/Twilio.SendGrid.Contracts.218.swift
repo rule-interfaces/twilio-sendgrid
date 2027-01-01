@@ -1,7 +1,6 @@
 public import Coder
 public import Email
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Suppression {
     public struct SpamReport: Sendable {

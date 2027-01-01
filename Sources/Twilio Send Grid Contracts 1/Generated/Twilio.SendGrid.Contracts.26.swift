@@ -51,7 +51,7 @@ extension TwilioSendGridContracts1.V3.User.Settings.EnforcedTls {
 }
 
 extension TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -61,7 +61,7 @@ extension TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request {
 }
 
 extension TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Partners {
     public struct Accounts: Sendable {
@@ -17,9 +16,13 @@ extension Twilio.SendGrid.Path.V3.Partners.Accounts {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts1.V3.Partners.Accounts.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Partners.Accounts.Request.Create
+        offerings: [Twilio.SendGrid.AccountProvisioningOfferingV1],
+        profile: Twilio.SendGrid.AccountProvisioningProfile? = nil,
+        tTestAccount: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.AccountProvisioningAccountId {
-        try await self.contract.v3.partners.accounts.create(headers, request)
+        try await self.contract.v3.partners.accounts.create(
+            TwilioSendGridContracts1.V3.Partners.Accounts.Request.CreateHeaders(tTestAccount: tTestAccount),
+            TwilioSendGridContracts1.V3.Partners.Accounts.Request.Create(offerings: offerings, profile: profile)
+        )
     }
 }

@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_1
+import Twilio_Send_Grid_Contracts_1
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse {
@@ -18,10 +18,17 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse.Hostname {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.Update
+        url: String? = nil,
+        hostname: String? = nil,
+        spamCheck: Bool? = nil,
+        sendRaw: Bool? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ParseSetting {
-        try await self.contract.v3.user.webhooks.parse.settings.update(hostname: self.hostname, headers, request)
+        try await self.contract.v3.user.webhooks.parse.settings.update(
+            hostname: self.hostname,
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.Update(url: url, hostname: hostname, spamCheck: spamCheck, sendRaw: sendRaw)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

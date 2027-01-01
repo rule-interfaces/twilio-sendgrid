@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Security {
     public struct Policy: Sendable {
@@ -18,16 +17,23 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Security.Policy {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Update
+        name: String? = nil,
+        oauth: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Update.Oauth? = nil,
+        signature: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Update.Signature? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Reply.Update {
-        try await self.contract.v3.user.webhooks.security.policies.update(id: self.id, headers, request)
+        try await self.contract.v3.user.webhooks.security.policies.update(
+            id: self.id,
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Update(name: name, oauth: oauth, signature: signature)
+        )
     }
 
-    public func delete(
-        _ query: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.DeleteQuery,
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.DeleteHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Reply.Delete {
-        try await self.contract.v3.user.webhooks.security.policies.delete(id: self.id, query, headers)
+    public func delete(force: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Reply.Delete {
+        try await self.contract.v3.user.webhooks.security.policies.delete(
+            id: self.id,
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.DeleteQuery(force: force),
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.DeleteHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

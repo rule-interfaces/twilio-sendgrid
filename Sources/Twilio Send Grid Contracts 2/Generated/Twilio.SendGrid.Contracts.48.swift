@@ -48,7 +48,7 @@ extension TwilioSendGridContracts2.V3.Campaigns.Schedules.Test {
 }
 
 extension TwilioSendGridContracts2.V3.Campaigns.Schedules.Test.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

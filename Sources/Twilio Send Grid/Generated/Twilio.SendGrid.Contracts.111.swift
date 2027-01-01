@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.AccessSettings {
     public struct Whitelist: Sendable {
@@ -17,16 +16,19 @@ extension Twilio.SendGrid.Path.V3.AccessSettings.Whitelist {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.Create
+        ips: [TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.Create.Ips],
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.IpAccessManagement2xx {
-        try await self.contract.v3.accessSettings.whitelist.create(headers, request)
+        try await self.contract.v3.accessSettings.whitelist.create(
+            TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.Create(ips: ips)
+        )
     }
 
-    public func delete(
-        _ headers: TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.DeleteHeaders2,
-        _ request: TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.DeleteHeaders
-    ) async throws(Twilio.SendGrid.Failure) {
-        try await self.contract.v3.accessSettings.whitelist.delete(headers, request)
+    public func delete(ids: [Int64]? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {
+        try await self.contract.v3.accessSettings.whitelist.delete(
+            TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.DeleteHeaders2(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request.DeleteHeaders(ids: ids)
+        )
     }
 }

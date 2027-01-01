@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_2
+import Twilio_Send_Grid_Contracts_2
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb {
@@ -18,16 +18,23 @@ extension Twilio.SendGrid.Path.V3.Contactdb.Segment {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.Update
+        name: String,
+        listId: Double? = nil,
+        conditions: [Twilio.SendGrid.ContactdbSegmentsConditions]? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ContactdbSegments {
-        try await self.contract.v3.contactdb.segments.update(segmentId: self.segmentId, headers, request)
+        try await self.contract.v3.contactdb.segments.update(
+            segmentId: self.segmentId,
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.Update(name: name, listId: listId, conditions: conditions)
+        )
     }
 
-    public func delete(
-        _ query: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.DeleteQuery,
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Segments.Request.DeleteHeaders
-    ) async throws(Twilio.SendGrid.Failure) {
-        try await self.contract.v3.contactdb.segments.delete(segmentId: self.segmentId, query, headers)
+    public func delete(deleteContacts: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {
+        try await self.contract.v3.contactdb.segments.delete(
+            segmentId: self.segmentId,
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.DeleteQuery(deleteContacts: deleteContacts),
+            TwilioSendGridContracts2.V3.Contactdb.Segments.Request.DeleteHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

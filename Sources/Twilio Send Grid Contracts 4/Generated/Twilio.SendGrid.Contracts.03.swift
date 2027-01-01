@@ -53,7 +53,7 @@ extension TwilioSendGridContracts4.V3.TrackingSettings.Open {
 }
 
 extension TwilioSendGridContracts4.V3.TrackingSettings.Open.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -63,7 +63,7 @@ extension TwilioSendGridContracts4.V3.TrackingSettings.Open.Request {
 }
 
 extension TwilioSendGridContracts4.V3.TrackingSettings.Open.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

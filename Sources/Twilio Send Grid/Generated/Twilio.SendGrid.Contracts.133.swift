@@ -1,6 +1,5 @@
 public import JSON
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Contactdb {
     public struct Recipients: Sendable {
@@ -13,11 +12,11 @@ extension Twilio.SendGrid.Path.V3.Contactdb {
 }
 
 extension Twilio.SendGrid.Path.V3.Contactdb.Recipients {
-    public func list(
-        _ query: TwilioSendGridContracts2.V3.Contactdb.Recipients.Request.ListQuery,
-        _ headers: TwilioSendGridContracts2.V3.Contactdb.Recipients.Request.ListHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.Contactdb.Recipients.Reply.List {
-        try await self.contract.v3.contactdb.recipients.list(query, headers)
+    public func list(page: Int64? = nil, pageSize: Int64? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.Contactdb.Recipients.Reply.List {
+        try await self.contract.v3.contactdb.recipients.list(
+            TwilioSendGridContracts2.V3.Contactdb.Recipients.Request.ListQuery(page: page, pageSize: pageSize),
+            TwilioSendGridContracts2.V3.Contactdb.Recipients.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 
     public func create(

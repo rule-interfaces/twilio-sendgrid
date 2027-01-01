@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Alert: Sendable {
@@ -18,10 +17,16 @@ extension Twilio.SendGrid.Path.V3.Alert {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts1.V3.Alerts.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Alerts.Request.Update
+        emailTo: String? = nil,
+        frequency: String? = nil,
+        percentage: Int64? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.Alerts.Reply.Update {
-        try await self.contract.v3.alerts.update(alertId: self.alertId, headers, request)
+        try await self.contract.v3.alerts.update(
+            alertId: self.alertId,
+            TwilioSendGridContracts1.V3.Alerts.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.Alerts.Request.Update(emailTo: emailTo, frequency: frequency, percentage: percentage)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

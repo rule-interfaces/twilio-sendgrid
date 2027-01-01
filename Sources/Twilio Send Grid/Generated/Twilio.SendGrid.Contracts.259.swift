@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Template {
     public struct Version: Sendable {
@@ -25,10 +24,31 @@ extension Twilio.SendGrid.Path.V3.Template.Version {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts3.V3.Templates.Versions.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Templates.Versions.Request.Update
+        name: String,
+        subject: String,
+        active: Int64? = nil,
+        htmlContent: String? = nil,
+        plainContent: String? = nil,
+        generatePlainContent: Bool? = nil,
+        editor: TwilioSendGridContracts3.V3.Templates.Versions.Request.Update.Editor? = nil,
+        testData: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.TransactionalTemplateVersionOutput {
-        try await self.contract.v3.templates.versions.update(templateId: self.templateId, versionId: self.versionId, headers, request)
+        try await self.contract.v3.templates.versions.update(
+            templateId: self.templateId,
+            versionId: self.versionId,
+            TwilioSendGridContracts3.V3.Templates.Versions.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Templates.Versions.Request.Update(
+                name: name,
+                subject: subject,
+                active: active,
+                htmlContent: htmlContent,
+                plainContent: plainContent,
+                generatePlainContent: generatePlainContent,
+                editor: editor,
+                testData: testData
+            )
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

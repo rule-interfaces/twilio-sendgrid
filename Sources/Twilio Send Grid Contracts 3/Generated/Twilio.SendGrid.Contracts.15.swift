@@ -37,7 +37,7 @@ extension TwilioSendGridContracts3.V3.Scopes {
 }
 
 extension TwilioSendGridContracts3.V3.Scopes.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

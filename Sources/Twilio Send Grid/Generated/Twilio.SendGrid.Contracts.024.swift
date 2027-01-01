@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Whitelabel {
     public struct Domain: Sendable {
@@ -21,11 +20,12 @@ extension Twilio.SendGrid.Path.V3.Whitelabel.Domain {
         try await self.contract.v3.whitelabel.domains.get(id: self.id, TwilioSendGridContracts1.V3.Whitelabel.Domains.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts1.V3.Whitelabel.Domains.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Whitelabel.Domains.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts1.V3.Whitelabel.Domains.Reply.Update] {
-        try await self.contract.v3.whitelabel.domains.update(id: self.id, headers, request)
+    public func update(default: Bool? = nil, customSpf: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> [TwilioSendGridContracts1.V3.Whitelabel.Domains.Reply.Update] {
+        try await self.contract.v3.whitelabel.domains.update(
+            id: self.id,
+            TwilioSendGridContracts1.V3.Whitelabel.Domains.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.Whitelabel.Domains.Request.Update(default: `default`, customSpf: customSpf)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User {
     public struct Username: Sendable {
@@ -16,10 +15,10 @@ extension Twilio.SendGrid.Path.V3.User.Username {
         try await self.contract.v3.user.username.get(TwilioSendGridContracts1.V3.User.Username.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func replace(
-        _ headers: TwilioSendGridContracts1.V3.User.Username.Request.ReplaceHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Username.Request.Replace
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Username.Reply.Replace {
-        try await self.contract.v3.user.username.replace(headers, request)
+    public func replace(username: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Username.Reply.Replace {
+        try await self.contract.v3.user.username.replace(
+            TwilioSendGridContracts1.V3.User.Username.Request.ReplaceHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Username.Request.Replace(username: username)
+        )
     }
 }

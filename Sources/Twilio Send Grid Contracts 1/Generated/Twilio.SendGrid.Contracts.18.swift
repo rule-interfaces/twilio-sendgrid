@@ -135,7 +135,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -145,7 +145,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -172,7 +172,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -182,7 +182,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -203,7 +203,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -213,7 +213,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request {
-    public struct ValidateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ValidateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -438,7 +438,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Request.ValidateHeaders {
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Reply.Validate.ValidationResults {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DomainCname: Hashable, Sendable, JSON.Coded {
         public var valid: Bool
         public var reason: String?
@@ -451,7 +451,7 @@ extension TwilioSendGridContracts1.V3.Whitelabel.Links.Reply.Validate.Validation
 }
 
 extension TwilioSendGridContracts1.V3.Whitelabel.Links.Reply.Validate.ValidationResults {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct OwnerCname: Hashable, Sendable, JSON.Coded {
         public var valid: Bool
         public var reason: String?

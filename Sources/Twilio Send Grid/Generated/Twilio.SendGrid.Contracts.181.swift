@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Categories {
     public struct Stats: Sendable {
@@ -13,9 +12,15 @@ extension Twilio.SendGrid.Path.V3.Categories {
 
 extension Twilio.SendGrid.Path.V3.Categories.Stats {
     public func list(
-        _ query: TwilioSendGridContracts3.V3.Categories.Stats.Request.ListQuery,
-        _ headers: TwilioSendGridContracts3.V3.Categories.Stats.Request.ListHeaders
+        startDate: String,
+        categories: String,
+        endDate: String? = nil,
+        aggregatedBy: TwilioSendGridContracts3.V3.Categories.Stats.Request.ListQuery.AggregatedBy? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> [Twilio.SendGrid.CategoryStats] {
-        try await self.contract.v3.categories.stats.list(query, headers)
+        try await self.contract.v3.categories.stats.list(
+            TwilioSendGridContracts3.V3.Categories.Stats.Request.ListQuery(startDate: startDate, categories: categories, endDate: endDate, aggregatedBy: aggregatedBy),
+            TwilioSendGridContracts3.V3.Categories.Stats.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 }

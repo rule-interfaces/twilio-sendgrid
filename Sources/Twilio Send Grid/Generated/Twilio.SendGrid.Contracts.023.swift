@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_1
+import Twilio_Send_Grid_Contracts_1
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Whitelabel {
@@ -12,17 +12,17 @@ extension Twilio.SendGrid.Path.V3.Whitelabel {
 }
 
 extension Twilio.SendGrid.Path.V3.Whitelabel.Ips {
-    public func list(
-        _ query: TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.ListQuery,
-        _ headers: TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.ListHeaders
-    ) async throws(Twilio.SendGrid.Failure) -> [Twilio.SendGrid.ReverseDns] {
-        try await self.contract.v3.whitelabel.ips.list(query, headers)
+    public func list(limit: Int64? = nil, offset: Int64? = nil, ip: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> [Twilio.SendGrid.ReverseDns] {
+        try await self.contract.v3.whitelabel.ips.list(
+            TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.ListQuery(limit: limit, offset: offset, ip: ip),
+            TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 
-    public func create(
-        _ headers: TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.Create
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ReverseDns {
-        try await self.contract.v3.whitelabel.ips.create(headers, request)
+    public func create(ip: String, domain: String, subdomain: String? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ReverseDns {
+        try await self.contract.v3.whitelabel.ips.create(
+            TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.Whitelabel.Ips.Request.Create(ip: ip, domain: domain, subdomain: subdomain)
+        )
     }
 }

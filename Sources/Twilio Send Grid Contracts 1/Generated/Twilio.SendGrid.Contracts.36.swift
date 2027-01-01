@@ -57,7 +57,7 @@ extension TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed {
 }
 
 extension TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -67,7 +67,7 @@ extension TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Reques
 }
 
 extension TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

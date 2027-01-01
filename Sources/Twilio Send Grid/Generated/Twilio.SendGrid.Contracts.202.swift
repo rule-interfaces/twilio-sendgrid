@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Asm {
     public struct Group: Sendable {
@@ -17,11 +16,12 @@ extension Twilio.SendGrid.Path.V3.Asm.Group {
         try await self.contract.v3.asm.groups.get(groupId: self.groupId, TwilioSendGridContracts3.V3.Asm.Groups.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts3.V3.Asm.Groups.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Asm.Groups.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.SuppressionGroup {
-        try await self.contract.v3.asm.groups.update(groupId: self.groupId, headers, request)
+    public func update(name: String? = nil, description: String? = nil, isDefault: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.SuppressionGroup {
+        try await self.contract.v3.asm.groups.update(
+            groupId: self.groupId,
+            TwilioSendGridContracts3.V3.Asm.Groups.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Asm.Groups.Request.Update(name: name, description: description, isDefault: isDefault)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

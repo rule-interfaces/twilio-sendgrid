@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_1
+import Twilio_Send_Grid_Contracts_1
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Settings {
@@ -17,9 +17,14 @@ extension Twilio.SendGrid.Path.V3.User.Settings.EnforcedTls {
     }
 
     public func update(
-        _ headers: TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.Update
+        requireTls: Bool? = nil,
+        requireValidCert: Bool? = nil,
+        version: Double? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.EnforcedTlsRequestResponse {
-        try await self.contract.v3.user.settings.enforcedTls.update(headers, request)
+        try await self.contract.v3.user.settings.enforcedTls.update(
+            TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Settings.EnforcedTls.Request.Update(requireTls: requireTls, requireValidCert: requireValidCert, version: version)
+        )
     }
 }

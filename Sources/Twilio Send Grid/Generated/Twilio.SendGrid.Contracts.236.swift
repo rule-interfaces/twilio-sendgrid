@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct ApiKey: Sendable {
@@ -17,18 +16,20 @@ extension Twilio.SendGrid.Path.V3.ApiKey {
         try await self.contract.v3.apiKeys.get(apiKeyId: self.apiKeyId, TwilioSendGridContracts1.V3.ApiKeys.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func replace(
-        _ headers: TwilioSendGridContracts1.V3.ApiKeys.Request.ReplaceHeaders,
-        _ request: TwilioSendGridContracts1.V3.ApiKeys.Request.Replace
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ApiKeyResponse {
-        try await self.contract.v3.apiKeys.replace(apiKeyId: self.apiKeyId, headers, request)
+    public func replace(name: String, scopes: [String]? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ApiKeyResponse {
+        try await self.contract.v3.apiKeys.replace(
+            apiKeyId: self.apiKeyId,
+            TwilioSendGridContracts1.V3.ApiKeys.Request.ReplaceHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.ApiKeys.Request.Replace(name: name, scopes: scopes)
+        )
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts1.V3.ApiKeys.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.ApiKeys.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ApiKeyResponse {
-        try await self.contract.v3.apiKeys.update(apiKeyId: self.apiKeyId, headers, request)
+    public func update(name: String, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ApiKeyResponse {
+        try await self.contract.v3.apiKeys.update(
+            apiKeyId: self.apiKeyId,
+            TwilioSendGridContracts1.V3.ApiKeys.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.ApiKeys.Request.Update(name: name)
+        )
     }
 
     public func delete(onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) {

@@ -1,4 +1,4 @@
-public import Twilio_Send_Grid_Contracts_4
+import Twilio_Send_Grid_Contracts_4
 public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.TrackingSettings {
@@ -16,10 +16,10 @@ extension Twilio.SendGrid.Path.V3.TrackingSettings.Click {
         try await self.contract.v3.trackingSettings.click.get(TwilioSendGridContracts4.V3.TrackingSettings.Click.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts4.V3.TrackingSettings.Click.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts4.V3.TrackingSettings.Click.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ClickTracking {
-        try await self.contract.v3.trackingSettings.click.update(headers, request)
+    public func update(enabled: Bool? = nil, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ClickTracking {
+        try await self.contract.v3.trackingSettings.click.update(
+            TwilioSendGridContracts4.V3.TrackingSettings.Click.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts4.V3.TrackingSettings.Click.Request.Update(enabled: enabled)
+        )
     }
 }

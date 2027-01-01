@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Templates: Sendable {
@@ -13,16 +12,25 @@ extension Twilio.SendGrid.Path.V3 {
 
 extension Twilio.SendGrid.Path.V3.Templates {
     public func list(
-        _ query: TwilioSendGridContracts3.V3.Templates.Request.ListQuery,
-        _ headers: TwilioSendGridContracts3.V3.Templates.Request.ListHeaders
+        pageSize: Double,
+        generations: TwilioSendGridContracts3.V3.Templates.Request.ListQuery.Generations? = nil,
+        pageToken: String? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Templates.Reply.List {
-        try await self.contract.v3.templates.list(query, headers)
+        try await self.contract.v3.templates.list(
+            TwilioSendGridContracts3.V3.Templates.Request.ListQuery(pageSize: pageSize, generations: generations, pageToken: pageToken),
+            TwilioSendGridContracts3.V3.Templates.Request.ListHeaders(onBehalfOf: onBehalfOf)
+        )
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts3.V3.Templates.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Templates.Request.Create
+        name: String,
+        generation: TwilioSendGridContracts3.V3.Templates.Request.Create.Generation? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.TransactionalTemplate {
-        try await self.contract.v3.templates.create(headers, request)
+        try await self.contract.v3.templates.create(
+            TwilioSendGridContracts3.V3.Templates.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Templates.Request.Create(name: name, generation: generation)
+        )
     }
 }

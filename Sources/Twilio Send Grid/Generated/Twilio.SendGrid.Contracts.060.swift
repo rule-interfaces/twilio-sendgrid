@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Security {
     public struct Policies: Sendable {
@@ -17,9 +16,14 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Security.Policies {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Create
+        name: String? = nil,
+        oauth: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Create.Oauth? = nil,
+        signature: TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Create.Signature? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Reply.Create {
-        try await self.contract.v3.user.webhooks.security.policies.create(headers, request)
+        try await self.contract.v3.user.webhooks.security.policies.create(
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Webhooks.Security.Policies.Request.Create(name: name, oauth: oauth, signature: signature)
+        )
     }
 }

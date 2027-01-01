@@ -1,7 +1,6 @@
 public import Coder
 public import Email
 public import Twilio_Send_Grid_Contracts_3
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Asm.Group {
     public struct Suppressions: Sendable {
@@ -20,9 +19,13 @@ extension Twilio.SendGrid.Path.V3.Asm.Group.Suppressions {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request.Create
+        recipientEmails: [Coder::Coder.Text<Email::Email.Address>],
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Reply.Create {
-        try await self.contract.v3.asm.groups.suppressions.create(groupId: self.groupId, headers, request)
+        try await self.contract.v3.asm.groups.suppressions.create(
+            groupId: self.groupId,
+            TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts3.V3.Asm.Groups.Suppressions.Request.Create(recipientEmails: recipientEmails)
+        )
     }
 }

@@ -87,7 +87,7 @@ extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist {
 }
 
 extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -97,7 +97,7 @@ extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
 }
 
 extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -118,7 +118,7 @@ extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
 }
 
 extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
-    public struct DeleteHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders2: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -139,7 +139,7 @@ extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
 }
 
 extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -149,7 +149,7 @@ extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
 }
 
 extension TwilioSendGridContracts2.V3.AccessSettings.Whitelist.Request {
-    public struct DeleteRuleIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteRuleIdHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

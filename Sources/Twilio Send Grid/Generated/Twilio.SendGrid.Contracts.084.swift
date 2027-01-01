@@ -3,7 +3,6 @@ public import Form
 import Form_IETF_RFC_3339
 public import IETF_RFC_3339
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Marketing {
     public struct Singlesends: Sendable {

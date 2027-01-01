@@ -93,7 +93,7 @@ extension TwilioSendGridContracts1.V3.Alerts {
 }
 
 extension TwilioSendGridContracts1.V3.Alerts.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -103,7 +103,7 @@ extension TwilioSendGridContracts1.V3.Alerts.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Alerts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -130,7 +130,7 @@ extension TwilioSendGridContracts1.V3.Alerts.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Alerts.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -140,7 +140,7 @@ extension TwilioSendGridContracts1.V3.Alerts.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Alerts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -165,7 +165,7 @@ extension TwilioSendGridContracts1.V3.Alerts.Request {
 }
 
 extension TwilioSendGridContracts1.V3.Alerts.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

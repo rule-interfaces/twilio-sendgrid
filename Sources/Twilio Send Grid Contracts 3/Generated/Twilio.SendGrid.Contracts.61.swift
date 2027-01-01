@@ -63,7 +63,7 @@ extension TwilioSendGridContracts3.V3.Teammates.Pending {
 }
 
 extension TwilioSendGridContracts3.V3.Teammates.Pending.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -73,7 +73,7 @@ extension TwilioSendGridContracts3.V3.Teammates.Pending.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Teammates.Pending.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {
@@ -83,7 +83,7 @@ extension TwilioSendGridContracts3.V3.Teammates.Pending.Request {
 }
 
 extension TwilioSendGridContracts3.V3.Teammates.Pending.Request {
-    public struct ResendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ResendHeaders: Hashable, HTTP.Header.Record {
         public var onBehalfOf: String?
 
         public init(onBehalfOf: String? = nil) {

@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_2
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.Marketing.Singlesends {
     public struct Search: Sendable {
@@ -13,9 +12,15 @@ extension Twilio.SendGrid.Path.V3.Marketing.Singlesends {
 
 extension Twilio.SendGrid.Path.V3.Marketing.Singlesends.Search {
     public func create(
-        _ query: TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Request.CreateQuery,
-        _ request: TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Request.Create
+        pageSize: Int64? = nil,
+        pageToken: String? = nil,
+        name: String? = nil,
+        status: [TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Request.Create.Status]? = nil,
+        categories: [String]? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Reply.Create {
-        try await self.contract.v3.marketing.singlesends.search.create(query, request)
+        try await self.contract.v3.marketing.singlesends.search.create(
+            TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Request.CreateQuery(pageSize: pageSize, pageToken: pageToken),
+            TwilioSendGridContracts2.V3.Marketing.Singlesends.Search.Request.Create(name: name, status: status, categories: categories)
+        )
     }
 }

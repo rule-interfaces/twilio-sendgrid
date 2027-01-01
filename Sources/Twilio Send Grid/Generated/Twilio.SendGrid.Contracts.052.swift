@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Event.Settings.Signed {
     public struct Item: Sendable {
@@ -17,10 +16,11 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Event.Settings.Signed.Item {
         try await self.contract.v3.user.webhooks.event.settings.signed.get(id: self.id, TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request.GetHeaders(onBehalfOf: onBehalfOf))
     }
 
-    public func update(
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request.UpdateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request.Update
-    ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Reply.Update {
-        try await self.contract.v3.user.webhooks.event.settings.signed.update(id: self.id, headers, request)
+    public func update(enabled: Bool, onBehalfOf: String? = nil) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Reply.Update {
+        try await self.contract.v3.user.webhooks.event.settings.signed.update(
+            id: self.id,
+            TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request.UpdateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Webhooks.Event.Settings.Signed.Request.Update(enabled: enabled)
+        )
     }
 }

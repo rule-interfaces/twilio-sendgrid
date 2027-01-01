@@ -1,5 +1,4 @@
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse {
     public struct Settings: Sendable {
@@ -17,9 +16,15 @@ extension Twilio.SendGrid.Path.V3.User.Webhooks.Parse.Settings {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.Create
+        url: String? = nil,
+        hostname: String? = nil,
+        spamCheck: Bool? = nil,
+        sendRaw: Bool? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> Twilio.SendGrid.ParseSetting {
-        try await self.contract.v3.user.webhooks.parse.settings.create(headers, request)
+        try await self.contract.v3.user.webhooks.parse.settings.create(
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.User.Webhooks.Parse.Settings.Request.Create(url: url, hostname: hostname, spamCheck: spamCheck, sendRaw: sendRaw)
+        )
     }
 }

@@ -1,5 +1,6 @@
+public import Coder
+public import Email
 public import Twilio_Send_Grid_Contracts_1
-public import Twilio_Send_Grid_Types
 
 extension Twilio.SendGrid.Path.V3 {
     public struct Alerts: Sendable {
@@ -17,9 +18,15 @@ extension Twilio.SendGrid.Path.V3.Alerts {
     }
 
     public func create(
-        _ headers: TwilioSendGridContracts1.V3.Alerts.Request.CreateHeaders,
-        _ request: TwilioSendGridContracts1.V3.Alerts.Request.Create
+        type: TwilioSendGridContracts1.V3.Alerts.Request.Create.TypeValue,
+        emailTo: Coder::Coder.Text<Email::Email.Address>? = nil,
+        frequency: String? = nil,
+        percentage: Int64? = nil,
+        onBehalfOf: String? = nil
     ) async throws(Twilio.SendGrid.Failure) -> TwilioSendGridContracts1.V3.Alerts.Reply.Create {
-        try await self.contract.v3.alerts.create(headers, request)
+        try await self.contract.v3.alerts.create(
+            TwilioSendGridContracts1.V3.Alerts.Request.CreateHeaders(onBehalfOf: onBehalfOf),
+            TwilioSendGridContracts1.V3.Alerts.Request.Create(type: type, emailTo: emailTo, frequency: frequency, percentage: percentage)
+        )
     }
 }
