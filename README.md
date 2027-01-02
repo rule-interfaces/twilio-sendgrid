@@ -14,6 +14,13 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Twilio Send Grid HTTP Client", package: "twilio-sendgrid")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Twilio Send Grid Test Support", package: "twilio-sendgrid")`
 
+## Start
+
+`Twilio Send Grid Mail` holds the three calls under `/v3/mail`. A program that only sends mail takes this product
+alone and builds none of the other calls. Every other call is in `Twilio Send Grid`.
+
+A call for a subuser takes the header `on-behalf-of` as an argument.
+
 ## Products
 
 - `Twilio Send Grid` (library)
@@ -914,9 +921,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Left out
 
-- `Twilio SendGrid Mail` holds the three calls under `/v3/mail`. A program that only sends mail takes this product
-  alone and builds none of the other calls. Every other call is in `Twilio SendGrid`.
-- A call for a subuser takes the header `on-behalf-of` as an argument.
 - Webhooks that SendGrid sends to you (event, inbound parse) are no calls of this description and are not read.
 - The reply of `GET /v3/messages/download/{download_uuid}` is what the description states: an address, not the file.
 
