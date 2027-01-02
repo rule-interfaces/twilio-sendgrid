@@ -20,7 +20,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"result":[]}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"result":[]}"#))
             }
             let client = try Twilio.SendGrid.client(at: Twilio.SendGrid.origin(of: .eu), key: "key", over: network)
             _ = try await Twilio.SendGrid.Path(Twilio.SendGrid.API(over: client)).v3.apiKeys.create(name: "Ada", scopes: ["mail.send"])
@@ -31,7 +31,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer key"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"name":"Ada","scopes":["mail.send"]}"#
             )
         }
